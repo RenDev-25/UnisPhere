@@ -60,8 +60,11 @@ async function render(): Promise<void> {
       companyStatus.innerHTML = company ? `
         <div class="sup-company-summary__top">
           <div class="sup-company-summary__identity">
-            <span class="sup-company-summary__eyebrow">COMPANY PROFILE</span>
-            <h3>${escapeHtml(company.name)}</h3>
+            ${company.logoDataUrl ? `<img class="sup-company-summary__logo" src="${escapeHtml(company.logoDataUrl)}" alt="${escapeHtml(company.name)} logo">` : ''}
+            <div>
+              <span class="sup-company-summary__eyebrow">COMPANY PROFILE</span>
+              <h3>${escapeHtml(company.name)}</h3>
+            </div>
           </div>
           <span class="sup-publication-badge ${company.published ? 'is-published' : 'is-unpublished'}">
             <span aria-hidden="true"></span>${company.published ? 'Published' : 'Unpublished'}

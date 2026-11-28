@@ -1,227 +1,283 @@
-
-/* src/styles/components/modals.css */
-
-/* =========================================
-   1. MODAL BACKDROP
-========================================= */
-
+/* Shared modal and dialog foundation */
 .modal-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    background: rgba(31, 31, 31, 0.5);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--backdrop, rgba(31,31,31,.5));
+  backdrop-filter: blur(var(--modal-backdrop-blur, 2px));
 }
-
-/* =========================================
-   2. MODAL DIALOG
-========================================= */
-
 .modal-dialog {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    max-height: calc(100vh - 48px);
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 16px;
-    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
-    overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 760px);
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-on-surface);
+  background: var(--color-surface-container-lowest, #fff);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-3);
 }
-
-.modal-dialog--medium {
-    max-width: 560px;
+.modal-dialog--medium { max-width: 560px; }
+.modal-dialog--large { max-width: 900px; }
+.modal-header, .modal-footer {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 24px;
 }
-
-.modal-dialog--large {
-    max-width: 760px;
-}
-
-/* =========================================
-   3. MODAL HEADER
-========================================= */
-
-.modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-shrink: 0;
-    gap: 16px;
-    padding: 20px 24px;
-    border-bottom: 1px solid #E2E8F0;
-}
-
-.modal-header__title {
-    margin: 0;
-    color: var(--color-text-label);
-    font: 600 18px/26px var(--font-family);
-}
-
+.modal-header { border-bottom: 1px solid var(--color-border); }
+.modal-header__title { margin: 0; color: var(--color-text-label); font: 600 18px/26px var(--font-family); }
 .modal-close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    color: #64748B;
-    background: transparent;
-    border: none;
-    border-radius: 6px;
-    font: 400 24px/1 Arial, sans-serif;
-    cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 36px; width: 36px; height: 36px; padding: 0;
+  color: var(--color-text-muted); background: transparent; border: 0;
+  border-radius: var(--radius); font: 400 24px/1 Arial,sans-serif; cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+.modal-close:hover { color: var(--color-on-surface); background: var(--color-canvas-alt); }
+.modal-close:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.modal-body { flex: 1 1 auto; min-height: 0; padding: 24px; overflow: auto; overscroll-behavior: contain; }
+.modal-body > :first-child { margin-top: 0; }
+.modal-body > :last-child { margin-bottom: 0; }
+.modal-footer { justify-content: flex-end; border-top: 1px solid var(--color-border); }
+.modal-demo-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 420px; padding: 24px; overflow: hidden; background: var(--color-canvas-alt); border: 1px solid var(--color-border); border-radius: var(--radius); }
+.modal-demo-stage .modal-overlay { position: absolute; padding: 16px; }
+.modal-demo-stage .modal-dialog { max-height: 100%; }
+@media (max-width: 640px) {
+  .modal-overlay { padding: 10px; }
+  .modal-dialog { max-height: calc(100dvh - 20px); border-radius: var(--radius-md); }
+  .modal-header, .modal-body { padding: 16px; }
+  .modal-footer { padding: 14px 16px; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .modal-close { transition: none; } }
+
+/* Native dialog elements share the same viewport-centered behavior.
+   showModal() keeps them in the browser top layer, above portal sidebars. */
+dialog {
+  box-sizing: border-box;
+  margin: auto;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+}
+dialog[open] {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+dialog::backdrop { background: var(--backdrop, rgba(15,23,42,.55)); backdrop-filter: blur(2px); }
+
+
+
+/* =====================================================
+   GLOBAL NATIVE DIALOG POSITIONING
+   Student | Coordinator | Company Supervisor
+===================================================== */
+
+/* Standardize all native dialogs across the application. */
+
+dialog[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  transform: none;
+
+  max-width: calc(100vw - 48px);
+  max-height: calc(100dvh - 48px);
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  color: var(--color-on-surface, #1f2937);
+  background: var(--color-surface, #ffffff);
+
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 14px;
+
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.22);
+
+  font-family: var(--font-family, Arial, sans-serif);
 }
 
-.modal-close:hover {
-    color: #1E293B;
-    background: #F1F5F9;
+/* Standard backdrop */
+
+dialog[open]::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 
-.modal-close:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
+/* Prevent modal content from overflowing */
+
+dialog[open] > * {
+  min-width: 0;
+  box-sizing: border-box;
 }
 
-/* =========================================
-   4. SCROLLABLE MODAL BODY
-========================================= */
+/* Standard heading typography */
 
-.modal-body {
-    flex: 1 1 auto;
-    min-height: 0;
-    padding: 24px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+dialog[open] h1,
+dialog[open] h2,
+dialog[open] h3 {
+  font-family: var(--font-family, Arial, sans-serif);
+  line-height: 1.35;
 }
 
-.modal-body > :first-child {
-    margin-top: 0;
+/* Standard text typography */
+
+dialog[open] p,
+dialog[open] span,
+dialog[open] label {
+  font-family: var(--font-family, Arial, sans-serif);
 }
 
-.modal-body > :last-child {
-    margin-bottom: 0;
+/* Student company details modal */
+
+.company-modal {
+  width: min(720px, calc(100vw - 48px));
+  max-width: 720px;
+  max-height: calc(100dvh - 48px);
+  padding: 0;
 }
 
-/* =========================================
-   5. MODAL FOOTER
-========================================= */
-
-.modal-footer {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-shrink: 0;
-    gap: 8px;
-    padding: 16px 24px;
-    background: #FFFFFF;
-    border-top: 1px solid #E2E8F0;
+.company-modal__panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100dvh - 48px);
+  min-height: 0;
+  overflow: hidden;
 }
 
-/* =========================================
-   6. STYLE GUIDE DEMO STAGE
-========================================= */
-
-.modal-demo-stage {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 420px;
-    padding: 24px;
-    background: #F1F5F9;
-    border: 1px solid #E2E8F0;
-    border-radius: 8px;
-    overflow: hidden;
+.company-modal__header {
+  flex-shrink: 0;
 }
 
-.modal-demo-stage .modal-overlay {
-    position: absolute;
-    padding: 16px;
+.company-modal__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
 }
 
-.modal-demo-stage .modal-dialog {
-    max-height: 100%;
+.company-modal__footer {
+  flex-shrink: 0;
 }
 
-/* =========================================
-   7. RESPONSIVE
-========================================= */
+/* Supervisor applicant details */
+
+.sup-dialog {
+  width: min(920px, calc(100vw - 48px));
+  max-width: 920px;
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+}
+
+.sup-dialog__panel {
+  width: 100%;
+  max-height: calc(100dvh - 48px);
+  min-height: 0;
+  padding: 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Supervisor resume preview */
+
+.sup-resume-dialog {
+  width: min(1100px, calc(100vw - 48px));
+  max-width: 1100px;
+}
+
+.sup-resume-dialog iframe {
+  display: block;
+  width: 100%;
+  height: min(70dvh, 760px);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 8px;
+}
+
+/* Smaller viewport safeguards */
 
 @media (max-width: 640px) {
-    .modal-overlay {
-        padding: 12px;
-    }
+  dialog[open] {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+  }
 
-    .modal-header {
-        padding: 16px;
-    }
+  .company-modal,
+  .sup-dialog {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+  }
 
-    .modal-body {
-        padding: 16px;
-    }
+  .company-modal__panel,
+  .sup-dialog__panel {
+    max-height: calc(100dvh - 24px);
+  }
 
-    .modal-footer {
-        padding: 12px 16px;
-    }
+  .sup-dialog__panel {
+    padding: 18px;
+  }
 
-    .modal-demo-stage {
-        min-height: 460px;
-        padding: 12px;
-    }
+  .company-modal__header,
+  .company-modal__body {
+    padding: 18px;
+  }
 
-    .modal-demo-stage .modal-overlay {
-        padding: 8px;
-    }
+  .company-modal__footer {
+    padding: 14px 18px;
+    flex-wrap: wrap;
+  }
+
+  .sup-resume-dialog iframe {
+    height: 65dvh;
+  }
 }
+
+/* Respect reduced-motion preferences */
 
 @media (prefers-reduced-motion: reduce) {
-    .modal-close {
-        transition: none;
-    }
+  dialog[open],
+  dialog[open]::backdrop {
+    scroll-behavior: auto;
+  }
 }
 
-/* =========================================================
-   BATCH 2 — SHARED MODAL POLISH
-   Keeps existing modal hooks and behavior; visual overrides only.
-========================================================= */
-.modal-overlay {
-    box-sizing: border-box;
-    padding: clamp(12px, 3vw, 28px);
+
+/* System-wide modal alignment and content sizing foundation */
+dialog[open] {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  transform: none !important;
+  width: fit-content;
+  max-width: min(960px, calc(100vw - 48px));
+  max-height: calc(100dvh - 48px);
+  overflow: hidden;
+  box-sizing: border-box;
 }
-.modal-dialog {
-    min-width: 0;
-    width: min(100%, 760px);
-    max-height: min( min( calc(100dvh - 48px), 900px), 100%);
-    border-radius: var(--radius-lg);
+dialog[open] > * { min-width: 0; }
+dialog[open] :where(h1,h2,h3,p,label,span,button,input,textarea,select) {
+  font-family: var(--font-family);
 }
-.modal-header,
-.modal-footer {
-    gap: 12px;
-}
-.modal-header { padding: 18px 24px; }
-.modal-body { padding: 24px; }
-.modal-footer { padding: 16px 24px; }
-.modal-header__title {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
+dialog[open] :where(p) { line-height: 1.55; }
+.company-modal[open] { width: min(720px, calc(100vw - 48px)); }
+.sup-dialog[open] { width: min(920px, calc(100vw - 48px)); }
+.sup-resume-dialog[open] { width: min(1100px, calc(100vw - 48px)); }
 @media (max-width: 640px) {
-    .modal-overlay { padding: 10px; }
-    .modal-dialog {
-        max-height: calc(100dvh - 20px);
-        border-radius: var(--radius-md);
-    }
-    .modal-header { padding: 16px; }
-    .modal-body { padding: 18px 16px; }
-    .modal-footer {
-        padding: 14px 16px;
-        flex-wrap: wrap;
-    }
-    .modal-footer > .btn { flex: 1 1 auto; }
+  dialog[open] { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
 }

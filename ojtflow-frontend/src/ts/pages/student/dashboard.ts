@@ -17,6 +17,7 @@ import {
 } from '../../components/status-badge';
 
 import { getStudentDashboard } from '../../services/dashboard.service';
+import { createDonutChart, type DonutChartItem } from '../../charts/donut-chart';
 
 
 // =============================================
@@ -27,6 +28,7 @@ initAppShell();
 
 let dashboardLoaded = false;
 let dashboardLoading = false;
+let applicationStatusChart: ReturnType<typeof createDonutChart> | null = null;
 async function loadStudentDashboard(): Promise<void> {
   if (dashboardLoading) return;
   dashboardLoading = true;
@@ -63,30 +65,7 @@ qs('#welcome').innerHTML = `
 
 
 // Student status badges
-qs('#welcome-pills').innerHTML = `
-
-  <div class="welcome__status welcome__status--eligibility">
-
-    <span class="welcome__status-label">
-      OJT Eligibility:
-    </span>
-
-    ${renderStatusBadge(eligibility)}
-
-  </div>
-
-
-  <div class="welcome__status welcome__status--deployment">
-
-    <span class="welcome__status-label">
-      Deployment Status:
-    </span>
-
-    ${renderStatusBadge(deploymentStatus)}
-
-  </div>
-
-`;
+qs('#welcome-pills').innerHTML = '';
 
 
 // Five student information tiles
@@ -216,6 +195,21 @@ const applicationLegend = [
   }
 
 ];
+
+const chartCanvas = document.querySelector<HTMLCanvasElement>('#application-status-chart');
+const chartSegments: DonutChartItem[] = [
+  { label: 'Under Review', value: applications.underReview, color: '#64748b' },
+  { label: 'Accepted', value: applications.accepted, color: '#16a34a' },
+  { label: 'Rejected', value: applications.rejected, color: '#dc2626' },
+  { label: 'Pending', value: applications.pending, color: '#d97706' },
+  { label: 'Cancelled', value: applications.cancelled, color: '#94a3b8' },
+].filter((segment) => segment.value > 0);
+if (chartCanvas) {
+  applicationStatusChart?.destroy();
+  applicationStatusChart = createDonutChart(chartCanvas, chartSegments.length
+    ? chartSegments
+    : [{ label: 'No applications', value: 1, color: '#e2e8f0' }]);
+}
 
 qs('#application-legend').innerHTML = applicationLegend
   .map((item) => `

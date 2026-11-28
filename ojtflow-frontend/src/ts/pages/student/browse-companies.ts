@@ -622,7 +622,7 @@ async function loadCompanyDirectory(): Promise<void> {
 
         ${company.logoDataUrl
           ? `<img class="company-modal__initials company-logo-image" src="${company.logoDataUrl}" alt="${escapeHTML(company.name)} logo" />`
-          : `<div class="company-modal__initials" aria-hidden="true">${escapeHTML(company.initials)}</div>`}
+          : `<span class="company-modal__initials company-modal__fallback-icon" aria-hidden="true">business</span>`}
 
         <div class="company-modal__identity-content">
 

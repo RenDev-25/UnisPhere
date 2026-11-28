@@ -223,3 +223,12 @@
 @media (max-width: 480px) {
     .btn { max-width: 100%; }
 }
+
+
+/* Consistent interaction feedback across all portals */
+:where(button, .btn, a.btn, .button, [role='button']) { transition-duration: 160ms; }
+:where(button, .btn, .button, a.btn):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+:where(button:not(:disabled), .btn:not(:disabled), .button:not(:disabled)) { cursor: pointer; }

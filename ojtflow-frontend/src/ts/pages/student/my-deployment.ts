@@ -102,10 +102,6 @@ async function loadMyDeployment(): Promise<void> {
               ${escapeHtml(placement.status.status)}
             </h3>
 
-            <span class="badge ${placement.progress === 'undeployed' ? 'badge--inactive' : 'badge--approved'}">
-              <span class="badge__dot"></span>
-              ${escapeHtml(placement.status.status)}
-            </span>
 
           </div>
 
@@ -208,10 +204,12 @@ async function loadMyDeployment(): Promise<void> {
             value: information.ojtCoordinator
           })}
 
-          ${renderInfoField({
-            label: 'Required OJT Hours',
-            value: `${information.requiredOjtHours || 500} HOURS`
-          })}
+          <div class="info-field info-field--required-hours">
+            <span class="info-field__label">Required OJT Hours</span>
+            <div class="info-field__content">
+              <strong class="info-field__value">${escapeHtml(information.requiredOjtHours == null ? 'Not configured' : `${information.requiredOjtHours} HOURS`)}</strong>
+            </div>
+          </div>
 
           ${renderInfoField({
             label: placement.progress === 'undeployed' ? 'Previously Accumulated OJT Hours' : 'Accumulated OJT Hours',

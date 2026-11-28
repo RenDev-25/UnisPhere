@@ -422,13 +422,18 @@ function renderRecordsCard(): string {
 // RENDER COMPLETE PAGE
 // =========================================================
 
+
 function renderBrowseCompaniesPage(): void {
   pageContent.innerHTML = `
-    ${renderPageHeading()}
+    <div class="company-management-page">
 
-    ${renderKpiCards()}
+      ${renderPageHeading()}
 
-    ${renderRecordsCard()}
+      ${renderKpiCards()}
+
+      ${renderRecordsCard()}
+
+    </div>
   `;
 }
 

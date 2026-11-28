@@ -239,3 +239,22 @@
 @media (max-width: 767px) {
     .kpi-card { min-height: 128px; padding: 16px; }
 }
+
+
+/* Shared KPI card visual baseline */
+.kpi-card {
+  min-height: 140px;
+  padding: 20px;
+  gap: 14px;
+  border: 1px solid var(--color-border);
+  border-bottom: 3px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-lowest);
+  box-shadow: var(--shadow-1);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.kpi-card__label { color: var(--color-text-muted); font-size: 12px; line-height: 1.45; font-weight: 600; }
+.kpi-card__icon { width: 42px; height: 42px; border-radius: 10px; }
+.kpi-card__value { font-size: clamp(23px, 2vw, 28px); line-height: 1.25; }
+.kpi-card:hover { box-shadow: var(--shadow-2); }
+.kpi-card:focus-within { outline: 2px solid transparent; }

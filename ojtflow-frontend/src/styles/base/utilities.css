@@ -10,3 +10,15 @@
  * specified by the roadmap or required by
  * an approved design decision.
  */
+/* Shared keyboard and interaction polish */
+:where(button, a, input, select, textarea, [role="button"]):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+:where(button, a, [role="button"]):not(:disabled) {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(button, a, [role="button"]) {
+  transition: color 160ms ease, background-color 160ms ease,
+    border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
