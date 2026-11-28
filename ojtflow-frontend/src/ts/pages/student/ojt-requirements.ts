@@ -21,17 +21,33 @@ async function loadOjtRequirements(): Promise<void> {
     const passed = completion.completed;
     const pending = completion.pending || 0;
     const missing = completion.missing ?? Math.max(0, completion.total - passed - pending);
+    const completionPercent = completion.total > 0
+      ? Math.min(100, Math.round((passed / completion.total) * 100))
+      : 0;
     completionSection.innerHTML = `
       <section class="section-card requirements-completion-card">
-        <div class="requirements-completion-header"><h2 class="requirements-completion-title">Physical Submission &amp; Verification Status</h2></div>
-        <p class="requirements-list-subtitle">Your Coordinator updates this checklist after checking your documents at the OJT Office. This page does not accept online submissions.</p>
-        <div class="requirements-stat-grid">
-          <div class="requirements-stat-tile"><span class="requirements-stat-label">Total Requirements</span><strong class="requirements-stat-value">${completion.total}</strong></div>
-          <div class="requirements-stat-tile"><span class="requirements-stat-label">Passed</span><strong class="requirements-stat-value">${passed}</strong></div>
-          <div class="requirements-stat-tile"><span class="requirements-stat-label">Pending</span><strong class="requirements-stat-value">${pending}</strong></div>
-          <div class="requirements-stat-tile"><span class="requirements-stat-label">Missing / Incomplete</span><strong class="requirements-stat-value requirements-stat-value--critical">${missing}</strong></div>
+        <header class="requirements-completion-header">
+          <div class="requirements-completion-heading">
+            <span class="requirements-completion-icon" aria-hidden="true">${icon('fact_check')}</span>
+            <div class="requirements-completion-heading-copy">
+              <span class="requirements-completion-eyebrow">DOCUMENT CHECKLIST</span>
+              <h2 class="requirements-completion-title">Physical Submission &amp; Verification Status</h2>
+              <p class="requirements-completion-description">Your Coordinator updates this checklist after checking your documents at the OJT Office. Online submissions are not accepted on this page.</p>
+            </div>
+          </div>
+          <span class="requirements-completion-status">${escapeHtml(completion.status)}</span>
+        </header>
+        <div class="requirements-stat-grid" aria-label="Requirement status summary">
+          <div class="requirements-stat-tile requirements-stat-tile--total"><span class="requirements-stat-label">Total Requirements</span><strong class="requirements-stat-value">${completion.total}</strong><span class="requirements-stat-caption">Documents to complete</span></div>
+          <div class="requirements-stat-tile requirements-stat-tile--passed"><span class="requirements-stat-label">Passed</span><strong class="requirements-stat-value">${passed}</strong><span class="requirements-stat-caption">Verified by Coordinator</span></div>
+          <div class="requirements-stat-tile requirements-stat-tile--pending"><span class="requirements-stat-label">Pending</span><strong class="requirements-stat-value">${pending}</strong><span class="requirements-stat-caption">Awaiting verification</span></div>
+          <div class="requirements-stat-tile requirements-stat-tile--missing"><span class="requirements-stat-label">Missing / Incomplete</span><strong class="requirements-stat-value requirements-stat-value--critical">${missing}</strong><span class="requirements-stat-caption">Needs your attention</span></div>
         </div>
-        <p class="requirements-progress-helper"><strong>${escapeHtml(completion.status)}</strong> · ${passed} of ${completion.total} requirements passed.</p>
+        <div class="requirements-completion-footer">
+          <div class="requirements-completion-progress-copy"><strong>${passed} of ${completion.total}</strong><span>requirements passed</span></div>
+          <div class="requirements-completion-track" role="progressbar" aria-label="Requirements passed" aria-valuemin="0" aria-valuemax="${completion.total}" aria-valuenow="${passed}"><span style="width: ${completionPercent}%"></span></div>
+          <strong class="requirements-completion-percent-label">${completionPercent}%</strong>
+        </div>
       </section>`;
 
     const renderRow = (item: RequirementRecord): string => `

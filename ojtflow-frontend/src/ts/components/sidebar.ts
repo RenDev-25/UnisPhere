@@ -53,10 +53,13 @@ function renderBrand(portal: Portal): string {
   return `
     <div class="sidebar-brand">
 
-      <div class="sidebar-brand__logo"
-           aria-hidden="true">
-        O
-      </div>
+      <img
+        class="sidebar-brand__logo"
+        src="/assets/images/unisphere-logo.svg"
+        alt="UNISphere logo"
+        width="42"
+        height="42"
+      />
 
       <div class="sidebar-brand__details">
 

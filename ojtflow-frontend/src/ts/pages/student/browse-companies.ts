@@ -772,14 +772,8 @@ async function loadCompanyDirectory(): Promise<void> {
         </div>
       `;
 
-      modalBody.insertAdjacentHTML('beforeend', `
-        <section class="company-modal__requirements">
-          <h3>Key Requirements</h3>
-          ${(company.requirements?.length ? `<ul>${company.requirements.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>` : '<p>Not specified by the company.</p>')}
-          <h3>Preferred Skills</h3>
-          ${(company.preferredSkills?.length ? `<ul>${company.preferredSkills.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>` : '<p>Not specified by the company.</p>')}
-        </section>
-      `);
+      // Requirements and preferred skills are already rendered in the main
+      // company information sections above. Do not append a second copy here.
       const existingApplication = await getStudentApplicationForCompany(company.id);
       const canReapply = !existingApplication || existingApplication.status === 'Cancelled';
       modalBody.insertAdjacentHTML('beforeend', `

@@ -706,11 +706,164 @@ dialog.company-modal[open] {
 }
 
 
-/* Search icon placement shared with coordinator company directory */
-.filter-bar__search { position: relative; min-width: 0; }
-.filter-bar__search::after {
-  content: 'search'; position: absolute; right: 13px; bottom: 10px;
-  color: var(--color-text-muted); font-family: 'Material Symbols Outlined';
-  font-size: 20px; line-height: 20px; pointer-events: none;
+/* ========================================
+   COMPANY DETAILS — INFORMATION HIERARCHY
+   Refined modal content presentation
+======================================== */
+.company-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: var(--color-bg-subtle, #f8fafc);
 }
-.filter-bar__search input[type='search'] { padding-right: 42px; }
+.company-modal__section {
+  margin: 0;
+  padding: 18px 20px;
+  background: var(--color-bg-surface, #fff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 3%);
+}
+.company-modal__section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--color-text, #172033);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+}
+.company-modal__section p {
+  color: var(--color-text-secondary, #526174);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.company-modal__checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.company-modal__checklist li {
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 8px 11px;
+  color: var(--color-text-label, #334155);
+  background: var(--color-bg-muted, #f1f5f9);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.company-modal__check {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  color: #15803d;
+  background: #dcfce7;
+  border-radius: 50%;
+  font-size: 11px;
+}
+.company-modal__student-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 13px 16px;
+  color: #166534;
+  background: #ecfdf3;
+  border: 1px solid #bbf7d0;
+  border-left: 4px solid #16a34a;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.company-modal__student-status strong {
+  font-weight: 700;
+}
+.company-modal__resume {
+  margin: 0;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--color-border, #dbe3ed);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 4%);
+}
+.company-modal__resume h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  color: var(--color-text, #172033);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.company-modal__resume h3::before {
+  content: "description";
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  color: var(--color-brand, #b91c1c);
+  background: var(--color-brand-soft, #fff1f2);
+  border-radius: 8px;
+  font-family: "Material Symbols Outlined";
+  font-size: 18px;
+  font-weight: 400;
+}
+.company-modal__resume p {
+  margin: 6px 0 0;
+  color: var(--color-text-secondary, #64748b);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.company-resume__submitted {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  color: #166534 !important;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.company-resume__filename {
+  margin-top: 10px !important;
+  padding: 10px 12px;
+  color: #475569 !important;
+  background: #f8fafc;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.company-resume__label {
+  margin: 16px 0 7px;
+  color: var(--color-text-label, #334155);
+  font-size: 12px;
+  font-weight: 700;
+}
+.company-resume__input {
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px dashed #94a3b8;
+  border-radius: 9px;
+  color: var(--color-text, #1f2937);
+  font: inherit;
+}
+.company-resume__feedback {
+  margin-top: 8px !important;
+  font-size: 11px !important;
+}
+@media (max-width: 600px) {
+  .company-modal__body { padding: 14px; gap: 12px; }
+  .company-modal__section, .company-modal__resume { padding: 15px; }
+  .company-modal__checklist { display: grid; }
+}
