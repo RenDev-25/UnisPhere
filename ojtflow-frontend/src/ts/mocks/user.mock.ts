@@ -89,16 +89,12 @@ export interface StudentLoginFooterMock {
   loginButtonLabel: string;
   createAccountPrompt: string;
   createAccountLabel: string;
-  statusMessage: string;
-  academicYear: string;
 }
 
 export const mockStudentLoginFooter: StudentLoginFooterMock = {
   loginButtonLabel: 'Login as Student',
   createAccountPrompt: "Don't have an account?",
   createAccountLabel: 'Create Account',
-  statusMessage: 'OJT Management & Verification Subsystem Active',
-  academicYear: 'Academic Year 2024-2025',
 };
 
 // =====================================================

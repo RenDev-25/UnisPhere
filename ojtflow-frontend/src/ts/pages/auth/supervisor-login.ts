@@ -1,4 +1,40 @@
 import { login } from '../../services/auth.service';
+
 const form = document.querySelector<HTMLFormElement>('#sup-login-form');
 const message = document.querySelector<HTMLElement>('#sup-auth-message');
-form?.addEventListener('submit', async event => { event.preventDefault(); if (!form.reportValidity()) return; const data = new FormData(form); if (message) message.textContent = 'Signing in...'; try { await login({ email: String(data.get('email') || ''), password: String(data.get('password') || ''), portal: 'supervisor', rememberMe: true }); window.location.replace('/pages/supervisor/dashboard.html'); } catch (error) { if (message) message.textContent = error instanceof Error ? error.message : 'Unable to sign in.'; } });
+const passwordInput = document.querySelector<HTMLInputElement>('#sup-password');
+const togglePassword = document.querySelector<HTMLButtonElement>('[data-js-toggle-password]');
+const rememberInput = form?.querySelector<HTMLInputElement>('input[name="remember"]');
+
+togglePassword?.addEventListener('click', () => {
+  if (!passwordInput) return;
+  const show = passwordInput.type === 'password';
+  passwordInput.type = show ? 'text' : 'password';
+  togglePassword.textContent = show ? 'Hide' : 'Show';
+  togglePassword.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  togglePassword.setAttribute('aria-pressed', String(show));
+});
+
+form?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+
+  const data = new FormData(form);
+  const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  if (message) message.textContent = 'Signing in...';
+  if (submitButton) { submitButton.disabled = true; submitButton.setAttribute('aria-busy', 'true'); }
+
+  try {
+    await login({
+      email: String(data.get('email') || '').trim(),
+      password: String(data.get('password') || ''),
+      portal: 'supervisor',
+      rememberMe: rememberInput?.checked ?? true,
+    });
+    window.location.replace('/pages/supervisor/dashboard.html');
+  } catch (error) {
+    if (message) message.textContent = error instanceof Error ? error.message : 'Unable to sign in.';
+  } finally {
+    if (submitButton) { submitButton.disabled = false; submitButton.removeAttribute('aria-busy'); }
+  }
+});

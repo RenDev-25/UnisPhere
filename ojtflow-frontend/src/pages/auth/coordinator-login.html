@@ -88,7 +88,7 @@
       <!-- Coordinator Login Form (UNCHANGED) -->
       <form id="login-form" novalidate>
 
-        <!-- Institutional Email -->
+        <!-- Institutional Email Address -->
         <div class="field" data-js-field="email">
 
           <label
@@ -124,25 +124,25 @@
             Password
           </label>
 
-          <input
-            class="input"
-            id="coordinator-password"
-            name="password"
-            type="password"
-            placeholder="Enter your password"
-            autocomplete="current-password"
-            data-js-password-input
-          />
+          <div class="password-wrap">
+            <input
+              class="input"
+              id="coordinator-password"
+              name="password"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              data-js-password-input
+            />
 
-          <button
-            type="button"
-            class="btn btn--ghost"
-            data-js-toggle-password
-            aria-label="Show password"
-            aria-pressed="false"
-          >
-            Show
-          </button>
+            <button
+              type="button"
+              class="password-toggle"
+              data-js-toggle-password
+              aria-label="Show password"
+              aria-pressed="false"
+            >Show</button>
+          </div>
 
           <span class="field__error" data-js-error></span>
 

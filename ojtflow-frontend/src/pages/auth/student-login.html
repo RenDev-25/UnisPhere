@@ -39,7 +39,7 @@
 
       <!-- Heading -->
       <h1 class="t-headline-md" data-js-heading>
-        Welcome Back
+        Student Login
       </h1>
 
       <!-- CHANGED: Updated portal description -->
@@ -121,25 +121,25 @@
             Password
           </label>
 
-          <input
-            class="input"
-            id="password"
-            name="password"
-            type="password"
-            placeholder="Enter your password"
-            autocomplete="current-password"
-            data-js-password-input
-          />
+          <div class="password-wrap">
+            <input
+              class="input"
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              data-js-password-input
+            />
 
-          <button
-            type="button"
-            class="btn btn--ghost"
-            data-js-toggle-password
-            aria-label="Show password"
-            aria-pressed="false"
-          >
-            Show
-          </button>
+            <button
+              type="button"
+              class="password-toggle"
+              data-js-toggle-password
+              aria-label="Show password"
+              aria-pressed="false"
+            >Show</button>
+          </div>
 
           <span class="field__error" data-js-error></span>
 
@@ -195,21 +195,6 @@
     </section>
 
     <!-- System Status -->
-    <p class="auth-page__status">
-
-      <span class="dot dot--green" aria-hidden="true"></span>
-
-      <span data-js-status-message>
-        Unisphere Portal Management &amp; Verification System Active
-      </span>
-
-      &bull;
-
-      <span data-js-academic-year>
-        Academic Year 2024-2025
-      </span>
-
-    </p>
 
   </main>
 

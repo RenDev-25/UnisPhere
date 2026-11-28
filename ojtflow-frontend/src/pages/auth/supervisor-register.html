@@ -1,1 +1,48 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Supervisor Registration | UNISphere</title><link rel="stylesheet" href="/styles/main.css"><link rel="stylesheet" href="/styles/pages/supervisor.css"></head><body data-portal="supervisor"><main class="sup-auth"><section class="card sup-auth-card"><div class="sup-brand">UNISphere <span>SUPERVISOR PORTAL</span></div><h1>Create Supervisor Account</h1><p>Register using your email address and password. No Coordinator approval is required.</p><form id="sup-register-form"><label>Full name<input name="name" type="text" autocomplete="name" required></label><label>Email address<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" minlength="8" autocomplete="new-password" required><small>At least 8 characters.</small></label><label>Confirm password<input name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></label><button class="button button--primary" type="submit">Create Account</button><p id="sup-auth-message" role="alert"></p></form><p>Already registered? <a href="/pages/auth/supervisor-login.html">Log in</a></p></section></main><script type="module" src="/ts/pages/auth/supervisor-register.ts"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Supervisor Account | UNISphere Portal</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/pages/auth.css">
+  <link rel="stylesheet" href="/styles/pages/auth-register.css">
+</head>
+<body data-portal="supervisor" data-page="supervisor-register">
+  <main class="register-page">
+    <section class="register-card" aria-labelledby="supervisor-register-heading">
+      <header class="register-header">
+        <div class="register-brand">
+          <img src="/assets/images/unisphere-logo.svg" alt="UNISphere logo" class="register-brand__logo">
+          <div class="register-brand__text"><h2>UNISphere</h2><span>PORTAL</span></div>
+        </div>
+        <h1 id="supervisor-register-heading">Create Supervisor Account</h1>
+        <p>Register using your email address and password. No Coordinator approval is required.</p>
+      </header>
+      <form id="sup-register-form" class="register-form" novalidate>
+        <div class="form-group">
+          <label for="sup-register-name">Full Name</label>
+          <input id="sup-register-name" type="text" name="name" placeholder="Enter your full name" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+          <label for="sup-register-email">Email Address</label>
+          <input id="sup-register-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label for="sup-register-password">Password</label>
+          <input id="sup-register-password" type="password" name="password" placeholder="Create a password" minlength="8" autocomplete="new-password" required>
+          <span class="form-hint">Password must contain at least 8 characters.</span>
+        </div>
+        <div class="form-group">
+          <label for="sup-register-confirm-password">Confirm Password</label>
+          <input id="sup-register-confirm-password" type="password" name="confirmPassword" placeholder="Re-enter your password" minlength="8" autocomplete="new-password" required>
+        </div>
+        <button class="register-button" type="submit">Create Account</button>
+        <p id="sup-auth-message" class="register-message" role="alert" aria-live="polite"></p>
+      </form>
+      <footer class="register-footer">Already have an account? <a href="/pages/auth/supervisor-login.html">Sign In</a></footer>
+    </section>
+  </main>
+  <script type="module" src="/ts/pages/auth/supervisor-register.ts"></script>
+</body>
+</html>

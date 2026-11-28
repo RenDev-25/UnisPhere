@@ -1,7 +1,63 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Supervisor Login | UNISphere</title><link rel="stylesheet" href="/styles/main.css"><link rel="stylesheet" href="/styles/pages/supervisor.css"></head><body data-portal="supervisor"><main class="sup-auth"><section class="card sup-auth-card"><div class="sup-brand">UNISphere <span>SUPERVISOR PORTAL</span></div><h1>Supervisor Login</h1><p>Sign in to manage your company and student applications.</p>
-<nav class="sup-role-selector" role="tablist" aria-label="Select your portal">
-<a role="tab" aria-selected="false" href="/pages/auth/student-login.html">Student</a>
-<a role="tab" aria-selected="false" href="/pages/auth/coordinator-login.html">OJT Coordinator</a>
-<a class="is-active" role="tab" aria-selected="true" aria-current="page" href="/pages/auth/supervisor-login.html">Supervisor</a>
-</nav>
-<form id="sup-login-form"><label>Email address<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="button button--primary" type="submit">Log In</button><p id="sup-auth-message" role="alert"></p></form><p>New to UNISphere? <a href="/pages/auth/supervisor-register.html">Create a Supervisor account</a></p><p><a href="/pages/auth/student-login.html">Student Login</a> · <a href="/pages/auth/coordinator-login.html">Coordinator Login</a></p></section></main><script type="module" src="/ts/pages/auth/supervisor-login.ts"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supervisor Login | UNISphere Portal</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/pages/auth.css">
+</head>
+<body data-portal="supervisor" data-page="supervisor-login">
+  <main id="page-content" class="auth-page">
+    <section class="auth-card" aria-labelledby="supervisor-login-heading">
+      <header class="auth-card__brand">
+        <div class="auth-brand">
+          <img src="/assets/images/unisphere-logo.svg" alt="UNISphere logo" class="auth-brand__logo">
+          <div class="auth-brand__text"><h2>UNISphere</h2><span>PORTAL</span></div>
+        </div>
+        <span class="chip">v2.4</span>
+      </header>
+
+      <h1 class="t-headline-md" id="supervisor-login-heading">Supervisor Login</h1>
+      <p class="t-body-md auth-card__subtitle">Sign in to manage your company and student applications.</p>
+
+      <nav class="segmented" role="tablist" aria-label="Select your portal">
+        <a class="segmented__option" href="/pages/auth/student-login.html" role="tab" aria-selected="false">Student</a>
+        <a class="segmented__option" href="/pages/auth/coordinator-login.html" role="tab" aria-selected="false">OJT Coordinator</a>
+        <a class="segmented__option segmented__option--active" href="/pages/auth/supervisor-login.html" role="tab" aria-selected="true" aria-current="page">Supervisor</a>
+      </nav>
+
+      <form id="sup-login-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="sup-email">Email address</label>
+          <input class="input" id="sup-email" name="email" type="email" placeholder="Enter your email address" autocomplete="username" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="sup-password">Password</label>
+          <div class="password-wrap">
+            <input class="input" id="sup-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" data-js-toggle-password aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+        </div>
+
+        <div class="auth-card__row">
+          <label><input type="checkbox" name="remember" checked><span>Remember Me</span></label>
+        </div>
+
+        <button class="btn btn--primary auth-card__submit" type="submit">
+          <span>Login as Supervisor</span><span aria-hidden="true" class="auth-card__submit-arrow">→</span>
+        </button>
+        <p id="sup-auth-message" class="auth-card__message" role="alert" aria-live="polite"></p>
+      </form>
+
+      <p class="t-body-md auth-card__footer">New to UNISphere? <a href="/pages/auth/supervisor-register.html">Create a Supervisor account</a></p>
+      <p class="auth-card__footer auth-card__footer--secondary">
+        <a href="/pages/auth/student-login.html">Student Login</a> ·
+        <a href="/pages/auth/coordinator-login.html">Coordinator Login</a>
+      </p>
+    </section>
+  </main>
+  <script type="module" src="/ts/pages/auth/supervisor-login.ts"></script>
+</body>
+</html>

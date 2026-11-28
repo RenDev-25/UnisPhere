@@ -194,13 +194,6 @@ const createAccountLink = document.querySelector<HTMLElement>(
   '[data-js-create-account]'
 );
 
-const statusMessage = document.querySelector<HTMLElement>(
-  '[data-js-status-message]'
-);
-
-const academicYear = document.querySelector<HTMLElement>(
-  '[data-js-academic-year]'
-);
 
 
 // Render Login button label
@@ -221,17 +214,6 @@ if (createAccountLink) {
     mockStudentLoginFooter.createAccountLabel;
 }
 
-
-// Render status line
-if (statusMessage) {
-  statusMessage.textContent =
-    mockStudentLoginFooter.statusMessage;
-}
-
-if (academicYear) {
-  academicYear.textContent =
-    mockStudentLoginFooter.academicYear;
-}
 
 
 // ==========================================
