@@ -4,9 +4,10 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { RequirementVerificationStatus } from '@prisma/client';
+import { NotificationType, RequirementVerificationStatus } from '@prisma/client';
 import { AuthenticatedUser } from '../auth/interfaces/jwt-payload.interface';
 import { EligibilityService } from '../eligibility/eligibility.service';
+import { NotificationsService } from '../notifications/notifications.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { ReviewRequirementDto } from './dto/review-requirement.dto';
 import { SubmitRequirementDto } from './dto/submit-requirement.dto';
@@ -16,6 +17,7 @@ export class RequirementsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly eligibilityService: EligibilityService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async listDefinitions() {
@@ -171,7 +173,10 @@ export class RequirementsService {
 
     const existing = await this.prisma.studentRequirement.findUnique({
       where: { id: studentRequirementId },
-      include: { requirement: true },
+      include: {
+        requirement: true,
+        student: { select: { id: true, userId: true } },
+      },
     });
 
     if (!existing) {
@@ -205,6 +210,35 @@ export class RequirementsService {
         existing.studentId,
         tx,
       );
+
+      await this.notificationsService.notifyIdempotent(
+        {
+          userId: existing.student.userId,
+          type: NotificationType.REQUIREMENT_UPDATED,
+          title: `${existing.requirement.title} (${dto.status})`,
+          message:
+            dto.status === RequirementVerificationStatus.VERIFIED
+              ? `Your ${existing.requirement.title} requirement has been verified.`
+              : `Your ${existing.requirement.title} status is now ${dto.status}.${dto.rejectionReason ? ` Reason: ${dto.rejectionReason}` : ''}`,
+          eventKey: `req_review:${updated.id}:${dto.status}:${updated.updatedAt.getTime()}`,
+          link: '/student/requirements',
+        },
+        tx,
+      );
+
+      if (eligibility.status === 'ELIGIBLE') {
+        await this.notificationsService.notifyIdempotent(
+          {
+            userId: existing.student.userId,
+            type: NotificationType.ELIGIBILITY_UPDATED,
+            title: 'You are now OJT Eligible!',
+            message: 'All required documents are verified. You may now apply to partner host companies.',
+            eventKey: `eligibility_eligible:${existing.studentId}`,
+            link: '/student/companies',
+          },
+          tx,
+        );
+      }
 
       await tx.auditLog.create({
         data: {

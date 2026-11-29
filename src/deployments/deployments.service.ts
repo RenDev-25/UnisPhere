@@ -9,11 +9,13 @@ import {
   ApplicationStatus,
   DeploymentRequestStatus,
   DeploymentStatus,
+  NotificationType,
   Prisma,
   UserRole,
 } from '@prisma/client';
 import { AuthenticatedUser } from '../auth/interfaces/jwt-payload.interface';
 import { buildPaginationMeta } from '../common/dto/pagination-query.dto';
+import { NotificationsService } from '../notifications/notifications.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { CompleteDeploymentDto } from './dto/complete-deployment.dto';
 import { ConfirmDeploymentDto } from './dto/confirm-deployment.dto';
@@ -22,7 +24,10 @@ import { UndeployStudentDto } from './dto/undeploy-student.dto';
 
 @Injectable()
 export class DeploymentsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notificationsService: NotificationsService,
+  ) {}
 
   async confirmDeployment(
     dto: ConfirmDeploymentDto,
@@ -44,7 +49,8 @@ export class DeploymentsService {
         const application = await tx.application.findUnique({
           where: { id: dto.applicationId },
           include: {
-            company: true,
+            company: { include: { supervisors: { select: { userId: true } } } },
+            student: { include: { user: { select: { id: true, firstName: true, lastName: true } } } },
             deployment: true,
           },
         });
@@ -136,6 +142,30 @@ export class DeploymentsService {
           },
         });
 
+        await this.notificationsService.notifyIdempotent(
+          {
+            userId: application.student.user.id,
+            type: NotificationType.DEPLOYMENT_CONFIRMED,
+            title: 'OJT Deployment Confirmed',
+            message: `Your internship deployment at ${application.company.name} has been confirmed by the OJT Coordinator.`,
+            eventKey: `deploy_confirmed:${deployment.id}:student`,
+            link: '/student/deployment',
+          },
+          tx,
+        );
+
+        await this.notificationsService.notifyManyIdempotent(
+          application.company.supervisors.map((sup) => ({
+            userId: sup.userId,
+            type: NotificationType.DEPLOYMENT_CONFIRMED,
+            title: 'Intern Deployment Confirmed',
+            message: `${application.student.user.firstName} ${application.student.user.lastName} is officially deployed at ${application.company.name}.`,
+            eventKey: `deploy_confirmed:${deployment.id}:sup:${sup.userId}`,
+            link: '/supervisor/interns',
+          })),
+          tx,
+        );
+
         await tx.auditLog.create({
           data: {
             actorId: actor.id,
@@ -173,7 +203,10 @@ export class DeploymentsService {
     return this.prisma.$transaction(async (tx) => {
       const deployment = await tx.deployment.findUnique({
         where: { id: deploymentId },
-        include: { company: true },
+        include: {
+          company: { include: { supervisors: { select: { userId: true } } } },
+          student: { include: { user: { select: { id: true, firstName: true, lastName: true } } } },
+        },
       });
 
       if (!deployment) {
@@ -225,6 +258,30 @@ export class DeploymentsService {
           },
         });
       }
+
+      await this.notificationsService.notifyIdempotent(
+        {
+          userId: deployment.student.user.id,
+          type: NotificationType.UNDEPLOYED,
+          title: 'OJT Deployment Ended',
+          message: `Your deployment at ${deployment.company.name} was marked UNDEPLOYED. Reason: ${dto.undeployReason}`,
+          eventKey: `undeployed:${deploymentId}:student`,
+          link: '/student/deployment',
+        },
+        tx,
+      );
+
+      await this.notificationsService.notifyManyIdempotent(
+        deployment.company.supervisors.map((sup) => ({
+          userId: sup.userId,
+          type: NotificationType.UNDEPLOYED,
+          title: 'Intern Undeployed',
+          message: `${deployment.student.user.firstName} ${deployment.student.user.lastName} has been undeployed from ${deployment.company.name}.`,
+          eventKey: `undeployed:${deploymentId}:sup:${sup.userId}`,
+          link: '/supervisor/interns',
+        })),
+        tx,
+      );
 
       await tx.auditLog.create({
         data: {

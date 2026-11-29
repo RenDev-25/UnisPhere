@@ -10,11 +10,13 @@ import {
   DeploymentRequestStatus,
   DeploymentStatus,
   EligibilityStatus,
+  NotificationType,
   Prisma,
   UserRole,
 } from '@prisma/client';
 import { AuthenticatedUser } from '../auth/interfaces/jwt-payload.interface';
 import { buildPaginationMeta } from '../common/dto/pagination-query.dto';
+import { NotificationsService } from '../notifications/notifications.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateApplicationDto } from './dto/create-application.dto';
 import { DecideApplicationDto } from './dto/decide-application.dto';
@@ -22,7 +24,10 @@ import { ListApplicationsQueryDto } from './dto/list-applications-query.dto';
 
 @Injectable()
 export class ApplicationsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notificationsService: NotificationsService,
+  ) {}
 
   async submitApplication(
     dto: CreateApplicationDto,
@@ -38,7 +43,11 @@ export class ApplicationsService {
 
     const student = await this.prisma.student.findUnique({
       where: { id: actor.studentId },
-      include: { eligibility: true, program: true },
+      include: {
+        eligibility: true,
+        program: true,
+        user: { select: { firstName: true, lastName: true } },
+      },
     });
 
     if (!student) {
@@ -92,6 +101,7 @@ export class ApplicationsService {
       },
       include: {
         programs: { select: { programId: true } },
+        supervisors: { select: { userId: true } },
       },
     });
 
@@ -146,6 +156,18 @@ export class ApplicationsService {
             history: { orderBy: { createdAt: 'asc' } },
           },
         });
+
+        await this.notificationsService.notifyManyIdempotent(
+          company.supervisors.map((sup) => ({
+            userId: sup.userId,
+            type: NotificationType.APPLICATION_SUBMITTED,
+            title: 'New Internship Application',
+            message: `${student.user.firstName} ${student.user.lastName} (${student.program.code}) applied to ${company.name}.`,
+            eventKey: `app_submitted:${application.id}:${sup.userId}`,
+            link: '/supervisor/applications',
+          })),
+          tx,
+        );
 
         await tx.auditLog.create({
           data: {
@@ -208,7 +230,14 @@ export class ApplicationsService {
             },
           },
           company: {
-            select: { id: true, name: true, industry: true, city: true, totalSlots: true, occupiedSlots: true },
+            select: {
+              id: true,
+              name: true,
+              industry: true,
+              city: true,
+              totalSlots: true,
+              occupiedSlots: true,
+            },
           },
           deployment: {
             select: { id: true, status: true, startDate: true, endDate: true },
@@ -301,7 +330,10 @@ export class ApplicationsService {
 
     const application = await this.prisma.application.findUnique({
       where: { id: applicationId },
-      include: { company: true },
+      include: {
+        company: true,
+        student: { select: { id: true, userId: true } },
+      },
     });
 
     if (!application) {
@@ -373,6 +405,21 @@ export class ApplicationsService {
         },
       });
 
+      await this.notificationsService.notifyIdempotent(
+        {
+          userId: application.student.userId,
+          type: NotificationType.APPLICATION_DECISION,
+          title: `Application Update: ${application.company.name}`,
+          message:
+            dto.status === ApplicationStatus.ACCEPTED
+              ? `Congratulations! ${application.company.name} accepted your application. Please accept the offer to proceed.`
+              : `Your application at ${application.company.name} is now ${dto.status}.`,
+          eventKey: `app_decision:${applicationId}:${dto.status}`,
+          link: '/student/applications',
+        },
+        tx,
+      );
+
       await tx.auditLog.create({
         data: {
           actorId: actor.id,
@@ -402,7 +449,14 @@ export class ApplicationsService {
 
     const application = await this.prisma.application.findUnique({
       where: { id: applicationId },
-      include: { company: true },
+      include: {
+        company: {
+          include: { supervisors: { select: { userId: true } } },
+        },
+        student: {
+          include: { user: { select: { firstName: true, lastName: true } } },
+        },
+      },
     });
 
     if (!application) {
@@ -458,6 +512,11 @@ export class ApplicationsService {
       });
     }
 
+    const coordinators = await this.prisma.user.findMany({
+      where: { role: UserRole.COORDINATOR, isActive: true },
+      select: { id: true },
+    });
+
     return this.prisma.$transaction(async (tx) => {
       const accepted = await tx.application.update({
         where: { id: applicationId },
@@ -479,7 +538,6 @@ export class ApplicationsService {
         },
       });
 
-      // Automatically cancel other open applications once an offer is accepted
       const otherOpenApps = await tx.application.findMany({
         where: {
           studentId: actor.studentId!,
@@ -505,6 +563,25 @@ export class ApplicationsService {
           },
         });
       }
+
+      const recipientIds = Array.from(
+        new Set([
+          ...coordinators.map((c) => c.id),
+          ...application.company.supervisors.map((s) => s.userId),
+        ]),
+      );
+
+      await this.notificationsService.notifyManyIdempotent(
+        recipientIds.map((uid) => ({
+          userId: uid,
+          type: NotificationType.OFFER_ACCEPTED,
+          title: 'Internship Offer Accepted',
+          message: `${application.student.user.firstName} ${application.student.user.lastName} accepted the offer at ${application.company.name} and awaits deployment confirmation.`,
+          eventKey: `offer_accepted:${applicationId}:${uid}`,
+          link: '/coordinator/deployments',
+        })),
+        tx,
+      );
 
       await tx.auditLog.create({
         data: {
