@@ -7,6 +7,7 @@ import { validate } from './config/env.validation';
 import { GlobalExceptionFilter } from './common/filters/http-exception.filter';
 import { RequestIdInterceptor } from './common/interceptors/request-id.interceptor';
 import { ResponseEnvelopeInterceptor } from './common/interceptors/response-envelope.interceptor';
+import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { StudentsModule } from './students/students.module';
@@ -38,6 +39,7 @@ import { AssistantModule } from './assistant/assistant.module';
         limit: 120,
       },
     ]),
+    PrismaModule,
     AuthModule,
     UsersModule,
     StudentsModule,

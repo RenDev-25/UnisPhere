@@ -1,7 +1,10 @@
 ﻿import { Controller, Get, ServiceUnavailableException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
 
 @Controller('health')
 export class HealthController {
+  constructor(private readonly prisma: PrismaService) {}
+
   @Get('live')
   getLiveness() {
     return {
@@ -13,8 +16,7 @@ export class HealthController {
 
   @Get('ready')
   async getReadiness() {
-    // Database readiness probe will be wired in Phase 3 when PrismaService is added
-    const dbReady = true;
+    const dbReady = await this.prisma.isHealthy();
     if (!dbReady) {
       throw new ServiceUnavailableException({
         message: 'Database connection is not ready.',
@@ -24,7 +26,7 @@ export class HealthController {
 
     return {
       status: 'ready',
-      database: 'pending_prisma_phase_3',
+      database: 'connected',
       timestamp: new Date().toISOString(),
     };
   }
