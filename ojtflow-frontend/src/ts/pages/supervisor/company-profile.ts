@@ -12,12 +12,31 @@ initAppShell();
 const form = document.querySelector<HTMLFormElement>('#sup-company-form');
 const message = document.querySelector<HTMLElement>('#sup-company-message');
 const publish = document.querySelector<HTMLButtonElement>('#sup-publish');
+const editButton = document.querySelector<HTMLButtonElement>('#sup-edit');
+const saveButton = document.querySelector<HTMLButtonElement>('#sup-save');
+const cancelButton = document.querySelector<HTMLButtonElement>('#sup-cancel');
 const logoInput = document.querySelector<HTMLInputElement>('#company-logo-file');
 const logoPreview = document.querySelector<HTMLImageElement>('#company-logo-preview');
 const logoPlaceholder = document.querySelector<HTMLElement>('#company-logo-placeholder');
 const logoFilename = document.querySelector<HTMLElement>('#company-logo-filename');
 let companyId = '';
 let logoDataUrl = '';
+let currentCompany: any = null;
+let isEditing = false;
+
+function setFormEditable(editable: boolean): void {
+  if (!form) return;
+  isEditing = editable;
+  form.dataset.mode = editable ? 'edit' : 'view';
+  form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+    'input, textarea, select'
+  ).forEach((control) => {
+    control.disabled = !editable;
+  });
+  if (editButton) editButton.hidden = !companyId || editable;
+  if (saveButton) saveButton.hidden = Boolean(companyId) && !editable;
+  if (cancelButton) cancelButton.hidden = !companyId || !editable;
+}
 
 function showMessage(text: string): void {
   if (message) message.textContent = text;
@@ -33,6 +52,7 @@ function setLogoPreview(dataUrl: string): void {
 
 function fill(company: any): void {
   if (!form) return;
+  currentCompany = company;
   const values: Record<string, unknown> = {
     name: company.name,
     companyEmail: company.companyEmail,
@@ -72,15 +92,44 @@ function fill(company: any): void {
   if (publish) {
     publish.disabled = false;
     publish.textContent = company.published ? 'Unpublish Company' : 'Publish Company';
+    publish.setAttribute('aria-label', company.published ? 'Unpublish company from directories' : 'Publish company to directories');
   }
+  setFormEditable(false);
 }
 
 void getSupervisorCompany()
   .then((company) => {
-    if (company) fill(company);
-    else if (publish) publish.disabled = true;
+    if (company) {
+      fill(company);
+    } else {
+      companyId = '';
+      setFormEditable(true);
+      if (editButton) editButton.hidden = true;
+      if (cancelButton) cancelButton.hidden = true;
+      if (saveButton) {
+        saveButton.hidden = false;
+        saveButton.textContent = 'Save Company Profile';
+      }
+      if (publish) publish.disabled = true;
+      showMessage('Complete your company profile, then save it before publishing.');
+    }
   })
   .catch((error) => showMessage(error instanceof Error ? error.message : 'Unable to load company profile.'));
+
+editButton?.addEventListener('click', () => {
+  if (!companyId) return;
+  setFormEditable(true);
+  if (saveButton) saveButton.textContent = 'Save Changes';
+  showMessage('You are editing your company profile. Save your changes or cancel to discard them.');
+  form?.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
+});
+
+cancelButton?.addEventListener('click', () => {
+  if (currentCompany) {
+    fill(currentCompany);
+    showMessage('Changes discarded. Your saved company profile has been restored.');
+  }
+});
 
 logoInput?.addEventListener('change', () => {
   const file = logoInput.files?.[0];
@@ -115,6 +164,7 @@ logoInput?.addEventListener('change', () => {
 
 form?.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (companyId && !isEditing) return;
   if (!form.reportValidity()) return;
 
   const acceptedPrograms = Array.from(
@@ -157,10 +207,16 @@ form?.addEventListener('submit', async (event) => {
   };
 
   try {
+    if (saveButton) saveButton.disabled = true;
     const saved = companyId ? await updateCompany(companyId, input) : await createCompany(input);
     fill(saved);
-    showMessage('Company profile and logo saved. Review the details, then publish it when ready.');
+    if (saveButton) {
+      saveButton.disabled = false;
+      saveButton.textContent = 'Save Changes';
+    }
+    showMessage('Company profile saved successfully. Your information is now in read-only mode.');
   } catch (error) {
+    if (saveButton) saveButton.disabled = false;
     showMessage(error instanceof Error ? error.message : 'Unable to save company profile.');
   }
 });
@@ -168,18 +224,36 @@ form?.addEventListener('submit', async (event) => {
 publish?.addEventListener('click', async () => {
   try {
     const current = await getSupervisorCompany();
-    const updated = await publishSupervisorCompany(!(current?.published));
+    if (!current) {
+      showMessage('Create and save your company profile before publishing it.');
+      return;
+    }
+
+    const nextPublishedState = !current.published;
+    if (!nextPublishedState) {
+      const confirmed = window.confirm(
+        'Unpublish this company from the Student and Coordinator company directories? Existing applications, accepted students, deployment records, and your My Interns list will be preserved.'
+      );
+      if (!confirmed) return;
+    }
+
+    publish.disabled = true;
+    const updated = await publishSupervisorCompany(nextPublishedState);
+    currentCompany = updated;
     publish.textContent = updated.published ? 'Unpublish Company' : 'Publish Company';
+    publish.setAttribute('aria-label', updated.published ? 'Unpublish company from directories' : 'Publish company to directories');
     showMessage(updated.published
-      ? 'Your company is now published and visible to students.'
-      : 'Your company is unpublished and hidden from students.');
+      ? 'Your company is published and visible in the Student and Coordinator directories.'
+      : 'Your company is unpublished and hidden from both directories. Existing applications and deployed interns have been preserved.');
   } catch (error) {
     showMessage(error instanceof Error ? error.message : 'Unable to change publication status.');
+  } finally {
+    publish.disabled = false;
   }
 });
 
 window.addEventListener('storage', (event) => {
-  if (event.key === 'ojtflow_company_records_updated' || event.key === 'ojtflow_deployments') {
+  if (!isEditing && (event.key === 'ojtflow_company_records_updated' || event.key === 'ojtflow_deployments')) {
     void getSupervisorCompany().then((company) => { if (company) fill(company); });
   }
 });

@@ -98,3 +98,71 @@ body[data-page="supervisor-company-profile"] #sup-company-message { min-height: 
   body[data-page="supervisor-company-profile"] .sup-company-action-buttons { flex-direction: column; }
   body[data-page="supervisor-company-profile"] .sup-company-action-buttons .button { width: 100%; justify-content: center; }
 }
+
+
+/* Company profile: explicit view/edit states and consistent action buttons. */
+body[data-page="supervisor-company-profile"] .sup-company-form[data-mode="view"] .sup-form-grid input:disabled,
+body[data-page="supervisor-company-profile"] .sup-company-form[data-mode="view"] .sup-form-grid textarea:disabled {
+  background: #f8fafc;
+  border-color: #e4e9f0;
+  color: #344054;
+  opacity: 1;
+  cursor: default;
+  box-shadow: none;
+}
+body[data-page="supervisor-company-profile"] .sup-company-form[data-mode="view"] .sup-file-button {
+  display: none;
+}
+body[data-page="supervisor-company-profile"] .sup-company-form[data-mode="view"] .sup-program-option {
+  cursor: default;
+}
+body[data-page="supervisor-company-profile"] .sup-company-action-buttons {
+  align-items: center;
+  gap: 11px;
+}
+body[data-page="supervisor-company-profile"] .sup-company-action-buttons .button {
+  min-height: 43px;
+  padding: 11px 19px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+body[data-page="supervisor-company-profile"] .sup-company-action-buttons .button--primary {
+  background: #b70f2b;
+  border-color: #b70f2b;
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(183, 15, 43, .14);
+}
+body[data-page="supervisor-company-profile"] .sup-company-action-buttons .button--primary:hover:not(:disabled) {
+  background: #990b23;
+  border-color: #990b23;
+  box-shadow: 0 4px 10px rgba(183, 15, 43, .18);
+  transform: translateY(-1px);
+}
+body[data-page="supervisor-company-profile"] .sup-company-action-buttons .button--secondary {
+  background: #fff;
+  border-color: #d0d5dd;
+  color: #344054;
+}
+body[data-page="supervisor-company-profile"] .sup-company-action-buttons .button--secondary:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #98a2b3;
+}
+body[data-page="supervisor-company-profile"] .sup-company-action-buttons .button:focus-visible {
+  outline: 3px solid rgba(183, 15, 43, .2);
+  outline-offset: 2px;
+}
+body[data-page="supervisor-company-profile"] .sup-company-action-buttons .button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+body[data-page="supervisor-company-profile"] .sup-company-action-buttons [hidden] {
+  display: none !important;
+}

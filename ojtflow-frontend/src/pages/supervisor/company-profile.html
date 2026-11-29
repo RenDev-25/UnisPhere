@@ -89,7 +89,9 @@
               <p id="sup-company-slot-summary" class="sup-muted sup-company-slot-summary" role="status">Available slots will appear after the company profile is saved.</p>
               <div class="sup-company-form-actions">
                 <div class="sup-company-action-buttons">
-                  <button class="button button--primary" type="submit">Save Company Profile</button>
+                  <button class="button button--primary" type="button" id="sup-edit" hidden>Edit Profile</button>
+                  <button class="button button--primary" type="submit" id="sup-save">Save Changes</button>
+                  <button class="button button--secondary" type="button" id="sup-cancel" hidden>Cancel</button>
                   <button class="button button--secondary" type="button" id="sup-publish" disabled>Publish Company</button>
                 </div>
                 <p id="sup-company-message" class="sup-muted" role="status" aria-live="polite"></p>
