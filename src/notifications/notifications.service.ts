@@ -62,8 +62,10 @@ export class NotificationsService {
 
     return {
       items,
-      unreadCount,
-      meta: buildPaginationMeta(page, limit, total),
+      meta: {
+        ...buildPaginationMeta(page, limit, total),
+        unreadCount,
+      },
     };
   }
 

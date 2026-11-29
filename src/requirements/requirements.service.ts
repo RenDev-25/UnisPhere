@@ -94,6 +94,8 @@ export class RequirementsService {
       });
     }
 
+    const storageKey = dto.filePublicId ?? dto.fileUrl;
+
     return this.prisma.$transaction(async (tx) => {
       const submission = await tx.studentRequirement.upsert({
         where: {
@@ -104,28 +106,25 @@ export class RequirementsService {
         },
         update: {
           status: RequirementVerificationStatus.SUBMITTED,
-          fileUrl: dto.fileUrl,
-          filePublicId: dto.filePublicId,
+          fileStorageKey: storageKey,
           fileName: dto.fileName,
-          mimeType: dto.mimeType,
+          fileMimeType: dto.mimeType,
           fileSizeBytes: dto.fileSizeBytes,
-          remarks: dto.remarks,
-          rejectionReason: null,
-          submittedAt: new Date(),
-          reviewedAt: null,
-          reviewedByUserId: null,
+          remarks: dto.remarks ?? null,
+          uploadedAt: new Date(),
+          verifiedAt: null,
+          verifiedById: null,
         },
         create: {
           studentId: actor.studentId!,
           requirementId,
           status: RequirementVerificationStatus.SUBMITTED,
-          fileUrl: dto.fileUrl,
-          filePublicId: dto.filePublicId,
+          fileStorageKey: storageKey,
           fileName: dto.fileName,
-          mimeType: dto.mimeType,
+          fileMimeType: dto.mimeType,
           fileSizeBytes: dto.fileSizeBytes,
-          remarks: dto.remarks,
-          submittedAt: new Date(),
+          remarks: dto.remarks ?? null,
+          uploadedAt: new Date(),
         },
         include: { requirement: true },
       });
@@ -164,9 +163,11 @@ export class RequirementsService {
       dto.status === RequirementVerificationStatus.REJECTED ||
       dto.status === RequirementVerificationStatus.NEEDS_REVISION;
 
-    if (requiresReason && !dto.rejectionReason) {
+    const reasonText = dto.rejectionReason ?? dto.remarks;
+
+    if (requiresReason && !reasonText) {
       throw new BadRequestException({
-        message: 'rejectionReason is required when rejecting or requesting revision on a submission.',
+        message: 'rejectionReason or remarks is required when rejecting or requesting revision.',
         code: 'VALIDATION_ERROR',
       });
     }
@@ -193,15 +194,16 @@ export class RequirementsService {
       });
     }
 
+    const isVerified = dto.status === RequirementVerificationStatus.VERIFIED;
+
     return this.prisma.$transaction(async (tx) => {
       const updated = await tx.studentRequirement.update({
         where: { id: studentRequirementId },
         data: {
           status: dto.status,
-          rejectionReason: requiresReason ? dto.rejectionReason : null,
-          ...(dto.remarks !== undefined ? { remarks: dto.remarks } : {}),
-          reviewedAt: new Date(),
-          reviewedByUserId: actor.id,
+          remarks: requiresReason ? reasonText : (dto.remarks ?? null),
+          verifiedAt: isVerified ? new Date() : null,
+          verifiedById: isVerified ? actor.id : null,
         },
         include: { requirement: true },
       });
@@ -216,10 +218,9 @@ export class RequirementsService {
           userId: existing.student.userId,
           type: NotificationType.REQUIREMENT_UPDATED,
           title: `${existing.requirement.title} (${dto.status})`,
-          message:
-            dto.status === RequirementVerificationStatus.VERIFIED
-              ? `Your ${existing.requirement.title} requirement has been verified.`
-              : `Your ${existing.requirement.title} status is now ${dto.status}.${dto.rejectionReason ? ` Reason: ${dto.rejectionReason}` : ''}`,
+          message: isVerified
+            ? `Your ${existing.requirement.title} requirement has been verified.`
+            : `Your ${existing.requirement.title} status is now ${dto.status}.${reasonText ? ` Reason: ${reasonText}` : ''}`,
           eventKey: `req_review:${updated.id}:${dto.status}:${updated.updatedAt.getTime()}`,
           link: '/student/requirements',
         },
@@ -250,7 +251,7 @@ export class RequirementsService {
             studentId: existing.studentId,
             requirementCode: existing.requirement.code,
             status: dto.status,
-            rejectionReason: dto.rejectionReason ?? null,
+            remarks: reasonText ?? null,
           },
           ipAddress,
         },

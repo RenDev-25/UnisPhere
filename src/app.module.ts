@@ -23,6 +23,7 @@ import { ApplicationsModule } from './applications/applications.module';
 import { DeploymentsModule } from './deployments/deployments.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { AnalyticsModule } from './analytics/analytics.module';
+import { AuditLogsModule } from './audit-logs/audit-logs.module';
 import { StorageModule } from './storage/storage.module';
 import { MailModule } from './mail/mail.module';
 import { HealthModule } from './health/health.module';
@@ -55,6 +56,7 @@ import { AssistantModule } from './assistant/assistant.module';
     DeploymentsModule,
     NotificationsModule,
     AnalyticsModule,
+    AuditLogsModule,
     StorageModule,
     MailModule,
     HealthModule,
