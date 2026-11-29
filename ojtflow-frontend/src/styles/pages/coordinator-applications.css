@@ -171,17 +171,10 @@
   position: relative;
 }
 
-.applications-search__icon {
-  position: absolute;
-  top: 50%;
-  left: 13px;
-  transform: translateY(-50%);
-  color: var(--color-text-muted);
-  pointer-events: none;
-}
+
 
 .applications-search input {
-  padding-left: 38px;
+  padding-left: 12px;
 }
 
 .applications-visually-hidden {

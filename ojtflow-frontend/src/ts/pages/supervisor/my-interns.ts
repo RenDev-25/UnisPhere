@@ -84,49 +84,47 @@ function renderRows(): void {
   }
 
   root.innerHTML = `
-    <div class="sup-interns-table-wrap" role="region" aria-label="Deployed student records" tabindex="0">
-      <table class="sup-interns-table">
-        <colgroup>
-          <col style="width: 15%">
-          <col style="width: 11%">
-          <col style="width: 17%">
-          <col style="width: 11%">
-          <col style="width: 11%">
-          <col style="width: 12%">
-          <col style="width: 13%">
-          <col style="width: 10%">
-        </colgroup>
-        <thead>
+  <div class="sup-interns-table-wrap" role="region" aria-label="Deployed student records" tabindex="0">
+    <table class="sup-interns-table">
+      <colgroup>
+        <col style="width: 17%">
+        <col style="width: 13%">
+        <col style="width: 19%">
+        <col style="width: 13%">
+        <col style="width: 13%">
+        <col style="width: 15%">
+        <col style="width: 10%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Student Name</th>
+          <th scope="col">Student ID</th>
+          <th scope="col">Academic Program</th>
+          <th scope="col">Start Date</th>
+          <th scope="col">End Date</th>
+          <th scope="col">Required OJT Hours</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(intern => `
           <tr>
-            <th scope="col">Student Name</th>
-            <th scope="col">Student ID</th>
-            <th scope="col">Academic Program</th>
-            <th scope="col">Start Date</th>
-            <th scope="col">End Date</th>
-            <th scope="col">Required OJT Hours</th>
-            <th scope="col">Accumulated Hours</th>
-            <th scope="col">Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rows.map(intern => `
-            <tr>
-              <td class="sup-interns-student">${escapeHtml(intern.studentName || '—')}</td>
-              <td class="sup-interns-id">${escapeHtml(intern.studentNumber || '—')}</td>
-              <td>${escapeHtml(intern.program || '—')}</td>
-              <td class="sup-interns-date">${formatDate(intern.deploymentStartDate)}</td>
-              <td class="sup-interns-date">${formatDate(intern.deploymentEndDate)}</td>
-              <td class="sup-interns-hours">500 HOURS</td>
-              <td class="sup-interns-hours">${escapeHtml(intern.accumulatedOjtHours ?? 0)} HOURS</td>
-              <td class="sup-interns-status-cell"><span class="sup-pill sup-pill--success">${escapeHtml(intern.status || 'Deployed')}</span></td>
-            </tr>`).join('')}
-        </tbody>
-      </table>
-    </div>
-    <div class="sup-interns-footer">
-      <span>Showing ${rows.length} ${rows.length === 1 ? 'deployed student' : 'deployed students'}</span>
-      <span>Required OJT duration: 500 hours</span>
-    </div>`;
+            <td class="sup-interns-student">${escapeHtml(intern.studentName || '—')}</td>
+            <td class="sup-interns-id">${escapeHtml(intern.studentNumber || '—')}</td>
+            <td>${escapeHtml(intern.program || '—')}</td>
+            <td class="sup-interns-date">${formatDate(intern.deploymentStartDate)}</td>
+            <td class="sup-interns-date">${formatDate(intern.deploymentEndDate)}</td>
+            <td class="sup-interns-hours">500 HOURS</td>
+            <td class="sup-interns-status-cell">
+              <span class="sup-pill sup-pill--success">
+                ${escapeHtml(intern.status || 'Deployed')}
+              </span>
+            </td>
+          </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+`;
 }
 
 async function render(): Promise<void> {

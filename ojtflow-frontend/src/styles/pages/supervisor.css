@@ -1,10 +1,5 @@
 
 /* =========================================================
-   OJTFLOW — COMPANY SUPERVISOR PORTAL
-   CONSOLIDATED DESIGN SYSTEM
-   ========================================================= */
-
-/* =========================================================
    1. GLOBAL SUPERVISOR STYLES
    ========================================================= */
 
@@ -1113,22 +1108,13 @@ dialog.sup-resume-dialog {
   width: min(100%, 380px);
 }
 
-.sup-interns-search svg {
-  position: absolute;
-  top: 50%;
-  left: 12px;
-  width: 17px;
-  height: 17px;
-  transform: translateY(-50%);
-  color: var(--color-text-secondary, #64748b);
-  pointer-events: none;
-}
+
 
 .sup-interns-search input {
   display: block;
   width: 100%;
   min-height: 41px;
-  padding: 9px 12px 9px 38px;
+  padding: 9px 12px 9px 12px;
   border: 1px solid var(--color-border, #dbe1e8);
   border-radius: 8px;
   outline: none;

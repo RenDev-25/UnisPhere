@@ -228,12 +228,7 @@ function renderRecordsToolbar(): string {
             Search applications
           </span>
 
-          <span
-            class="applications-search__icon"
-            aria-hidden="true"
-          >
-            &#128269;
-          </span>
+     
 
           <input
             type="search"

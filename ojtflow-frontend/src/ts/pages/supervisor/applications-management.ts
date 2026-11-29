@@ -53,7 +53,6 @@ async function render(): Promise<void> {
       <article class="sup-application">
         <div class="sup-application__student">
           <div class="sup-application__identity">
-            <span class="sup-application__avatar" aria-hidden="true">${escapeHtml((application.studentName || 'S').trim().charAt(0).toUpperCase())}</span>
             <div class="sup-application__student-copy">
               <strong>${escapeHtml(application.studentName)}</strong>
               <p>${escapeHtml(application.studentNumber)} <span aria-hidden="true">·</span> ${escapeHtml(application.academicProgram)}</p>
