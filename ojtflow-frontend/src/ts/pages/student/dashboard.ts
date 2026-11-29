@@ -12,9 +12,6 @@ import {
 } from '../../components/kpi-card';
 
 
-import {
-  renderStatusBadge
-} from '../../components/status-badge';
 
 import { getStudentDashboard } from '../../services/dashboard.service';
 import { createDonutChart, type DonutChartItem } from '../../charts/donut-chart';

@@ -1,24 +1,17 @@
-
 /**
- * UNISphere — API Types
- * Phase 11: Frontend TypeScript Functionality
+ * UNISphere — shared API contracts.
  *
- * Shared response, error, and pagination contracts.
- * These types prepare the frontend for future API integration.
+ * These contracts are transport-level types. Module-specific DTOs should be
+ * added beside their corresponding domain types once the backend API contract
+ * has been agreed.
  */
 
-/**
- * Standard API response wrapper.
- */
 export interface ApiResponse<T> {
   success: boolean;
   message?: string;
   data: T;
 }
 
-/**
- * Standard API error structure.
- */
 export interface ApiError {
   success: false;
   message: string;
@@ -26,17 +19,11 @@ export interface ApiError {
   errors?: ApiFieldError[];
 }
 
-/**
- * Individual field validation error.
- */
 export interface ApiFieldError {
   field: string;
   message: string;
 }
 
-/**
- * Pagination metadata.
- */
 export interface PaginationMeta {
   currentPage: number;
   pageSize: number;
@@ -44,10 +31,22 @@ export interface PaginationMeta {
   totalPages: number;
 }
 
-/**
- * Paginated API response.
- */
 export interface Paginated<T> {
   items: T[];
   pagination: PaginationMeta;
+}
+
+export interface ApiRequestOptions extends Omit<RequestInit, 'body'> {
+  /** Optional bearer token supplied by the authentication integration. */
+  accessToken?: string;
+  /** Request payload. Objects are JSON-encoded automatically. */
+  body?: BodyInit | Record<string, unknown> | unknown[] | null;
+  /** Override the default request timeout in milliseconds. */
+  timeoutMs?: number;
+}
+
+export interface ApiClientError extends Error {
+  status: number;
+  code?: string;
+  fieldErrors: ApiFieldError[];
 }

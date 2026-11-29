@@ -1,4 +1,5 @@
 import { getSession } from '../core/session';
+import { ENV } from '../core/env';
 import { academicYearConfig } from '../mocks/notification.mock';
 import type { NotificationItem } from '../types/notification.types';
 
@@ -18,6 +19,7 @@ function relativeTime(date: string): string {
   return `${Math.floor(hours / 24)}d ago`;
 }
 export function createNotifications(eventKey: string, recipients: NotificationRecipient[], title: string, detail: string): void {
+  if (!ENV.useMocks) throw new Error('Notification API integration is not available yet.');
   if (!eventKey || !recipients.length) return;
   const all = readAll(); const createdAt = new Date().toISOString();
   for (const recipient of recipients) {
@@ -32,6 +34,7 @@ export function createNotifications(eventKey: string, recipients: NotificationRe
   window.dispatchEvent(new Event('unisphere:notifications-updated'));
 }
 export async function getNotifications(): Promise<NotificationItem[]> {
+  if (!ENV.useMocks) throw new Error('Notification API integration is not available yet.');
   const user = getSession()?.user; if (!user) return [];
   return readAll().filter(item => item.recipientId === user.id && item.recipientPortal === user.portal)
     .sort((a,b) => b.createdAt.localeCompare(a.createdAt))
@@ -39,11 +42,13 @@ export async function getNotifications(): Promise<NotificationItem[]> {
 }
 export async function getNewNotificationCount(): Promise<number> { return (await getNotifications()).filter(item => item.isNew).length; }
 export function markNotificationRead(id: string): void {
+  if (!ENV.useMocks) throw new Error('Notification API integration is not available yet.');
   const user = getSession()?.user; if (!user) return;
   const all = readAll(); const item = all.find(row => row.id === id && row.recipientId === user.id && row.recipientPortal === user.portal);
   if (item && item.isNew) { item.isNew = false; writeAll(all); window.dispatchEvent(new Event('unisphere:notifications-updated')); }
 }
 export function markAllNotificationsRead(): void {
+  if (!ENV.useMocks) throw new Error('Notification API integration is not available yet.');
   const user = getSession()?.user; if (!user) return;
   const all = readAll(); let changed = false;
   for (const item of all) if (item.recipientId === user.id && item.recipientPortal === user.portal && item.isNew) { item.isNew = false; changed = true; }
