@@ -238,6 +238,14 @@ const studentLoginButton = loginForm.querySelector<HTMLButtonElement>(
   'button[type="submit"]'
 );
 
+// Reduce browser-suggested previous accounts and stale autofill on this login form.
+loginForm.setAttribute('autocomplete', 'off');
+studentEmailInput.setAttribute('autocomplete', 'off');
+studentEmailInput.setAttribute('autocapitalize', 'none');
+studentEmailInput.setAttribute('spellcheck', 'false');
+studentPasswordInput.setAttribute('autocomplete', 'off');
+
+
 
 // ==========================================
 // FIELD ERROR HANDLING
@@ -418,3 +426,4 @@ loginForm.addEventListener('submit', async (event) => {
     }
   }
 });
+  

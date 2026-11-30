@@ -41,7 +41,13 @@ export interface LoginCredentials {
   rememberMe: boolean;
 }
 
-export interface StudentRegistrationInput { name: string; email: string; password: string; studentNumber: string; program: string; }
+export interface StudentRegistrationInput {
+  name: string;
+  email: string;
+  password: string;
+  studentNumber: string;
+  program: 'BS Information Technology' | 'BS Computer Science';
+}
 export interface SupervisorRegistrationInput { name: string; email: string; password: string; }
 
 // =====================================================
@@ -142,10 +148,24 @@ export async function registerStudent(
   const password = input.password;
   const studentNumber = input.studentNumber.trim();
   const program = input.program.trim();
+  const allowedPrograms = [
+    'BS Information Technology',
+    'BS Computer Science',
+  ];
 
   if (!name || !email || !password || !studentNumber || !program) {
     throw new Error(
       'Please complete all required student information.',
+    );
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error('Please enter a valid email address.');
+  }
+
+  if (!allowedPrograms.includes(program)) {
+    throw new Error(
+      'Only BS Information Technology and BS Computer Science are allowed.',
     );
   }
 
@@ -282,7 +302,7 @@ export async function login(
 
     if (!account) {
       throw new Error(
-        'No student account was found with this email address.',
+        'Incorrect email or password. Please check your credentials or register first.',
       );
     }
 
@@ -307,7 +327,7 @@ export async function login(
   // ===================================================
   else if (credentials.portal === 'supervisor') {
     const account = getSupervisorAccounts().find(item => normalizeEmail(item.user.email) === email);
-    if (!account) throw new Error('No Supervisor account was found with this email address. Please register first.');
+    if (!account) throw new Error('Incorrect email or password. Please check your credentials or register first.');
     const enteredPasswordHash = await hashPassword(password, account.salt);
     if (enteredPasswordHash !== account.passwordHash) throw new Error('Incorrect email or password.');
     user = { ...account.user };

@@ -232,6 +232,14 @@ const coordinatorLoginButton =
     'button[type="submit"]'
   );
 
+// Reduce browser-suggested previous accounts and stale autofill on this login form.
+loginForm.setAttribute('autocomplete', 'off');
+coordinatorEmailInput.setAttribute('autocomplete', 'off');
+coordinatorEmailInput.setAttribute('autocapitalize', 'none');
+coordinatorEmailInput.setAttribute('spellcheck', 'false');
+coordinatorPasswordInput.setAttribute('autocomplete', 'off');
+
+
 
 // ==========================================
 // FIELD ERROR HANDLING

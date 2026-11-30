@@ -5,6 +5,14 @@ const message = document.querySelector<HTMLElement>('#sup-auth-message');
 const passwordInput = document.querySelector<HTMLInputElement>('#sup-password');
 const togglePassword = document.querySelector<HTMLButtonElement>('[data-js-toggle-password]');
 const rememberInput = form?.querySelector<HTMLInputElement>('input[name="remember"]');
+const emailInput = form?.querySelector<HTMLInputElement>('input[name="email"]');
+
+// Reduce browser-suggested previous accounts and stale autofill.
+form?.setAttribute('autocomplete', 'off');
+emailInput?.setAttribute('autocomplete', 'off');
+emailInput?.setAttribute('autocapitalize', 'none');
+emailInput?.setAttribute('spellcheck', 'false');
+passwordInput?.setAttribute('autocomplete', 'off');
 
 togglePassword?.addEventListener('click', () => {
   if (!passwordInput) return;
@@ -29,7 +37,7 @@ form?.addEventListener('submit', async (event) => {
       email: String(data.get('email') || '').trim(),
       password: String(data.get('password') || ''),
       portal: 'supervisor',
-      rememberMe: rememberInput?.checked ?? true,
+      rememberMe: rememberInput?.checked ?? false,
     });
     window.location.replace('/pages/supervisor/dashboard.html');
   } catch (error) {

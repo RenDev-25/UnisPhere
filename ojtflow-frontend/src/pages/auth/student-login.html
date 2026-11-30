@@ -83,7 +83,7 @@
       </nav>
 
       <!-- Login Form -->
-      <form id="login-form" novalidate>
+      <form id="login-form" novalidate autocomplete="off">
 
         <!-- Institutional Email Address -->
         <div class="field" data-js-field="email">
@@ -101,8 +101,7 @@
             id="email"
             name="email"
             type="email"
-            placeholder="e.g. s.delacruz@university.edu.ph"
-            autocomplete="username"
+            placeholder="e.g. s.delacruz@university.edu.ph" autocomplete="off" autocapitalize="none" spellcheck="false"
             data-js-email-input
           />
 
@@ -127,8 +126,7 @@
               id="password"
               name="password"
               type="password"
-              placeholder="Enter your password"
-              autocomplete="current-password"
+              placeholder="Enter your password" autocomplete="off"
               data-js-password-input
             />
 

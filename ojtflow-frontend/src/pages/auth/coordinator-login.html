@@ -86,7 +86,7 @@
       </nav>
 
       <!-- Coordinator Login Form (UNCHANGED) -->
-      <form id="login-form" novalidate>
+      <form id="login-form" novalidate autocomplete="off">
 
         <!-- Institutional Email Address -->
         <div class="field" data-js-field="email">
@@ -104,8 +104,7 @@
             id="coordinator-email"
             name="email"
             type="email"
-            placeholder="Enter your institutional email"
-            autocomplete="username"
+            placeholder="Enter your institutional email" autocomplete="off" autocapitalize="none" spellcheck="false"
             data-js-email-input
           />
 
@@ -130,8 +129,7 @@
               id="coordinator-password"
               name="password"
               type="password"
-              placeholder="Enter your password"
-              autocomplete="current-password"
+              placeholder="Enter your password" autocomplete="off"
               data-js-password-input
             />
 
