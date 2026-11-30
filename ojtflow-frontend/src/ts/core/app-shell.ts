@@ -19,7 +19,7 @@ import {
 import { initModals } from '../components/modal';
 import { initCopyValues } from '../components/copy-value';
 
-import { initBottomNav } from '../components/bottom-nav';
+import { initMobileNavigation } from '../components/sidebar';
 
 
 // ==========================================
@@ -125,8 +125,8 @@ export function initAppShell(): void {
 
 
   // ========================================
-  // PHASE 10 — MOBILE NAVIGATION
+  // UNIVERSAL MOBILE NAVIGATION
   // ========================================
 
-  initBottomNav();
+  initMobileNavigation(sidebarElement, topbarElement);
 }

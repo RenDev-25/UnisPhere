@@ -246,3 +246,42 @@
     max-width: 180px;
   }
 }
+
+
+/* Shared mobile navigation toggle */
+.topbar-menu-toggle {
+  display: none;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-on-surface);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.topbar-menu-toggle:hover {
+  background: var(--color-surface-container-low);
+  color: var(--color-brand);
+}
+
+.topbar-menu-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.topbar-menu-toggle .icon {
+  font-size: 25px;
+  line-height: 1;
+}
+
+@media (max-width: 767px) {
+  .topbar-menu-toggle {
+    display: inline-flex;
+  }
+}

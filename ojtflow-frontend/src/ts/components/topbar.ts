@@ -125,7 +125,18 @@ export function renderTopbar(
   container.innerHTML = `
     <div class="topbar-inner">
 
-      <div class="topbar-left"></div>
+      <div class="topbar-left">
+        <button
+          type="button"
+          class="topbar-menu-toggle"
+          data-js-mobile-nav-toggle
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="sidebar"
+        >
+          <span class="icon" aria-hidden="true">menu</span>
+        </button>
+      </div>
 
       <div class="topbar-right">
 
