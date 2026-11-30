@@ -1228,3 +1228,20 @@
   white-space: nowrap;
   border: 0;
 }
+
+
+/* Eligibility records readability and alignment standard. */
+.eligibility-table th {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: .035em;
+  color: #526174;
+}
+.eligibility-table td {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 15px 14px;
+}
+.eligibility-student-name { font-size: 13px; font-weight: 650; color: var(--color-on-surface); }
+.eligibility-table .status-badge, .eligibility-table .badge { margin-inline: auto; }

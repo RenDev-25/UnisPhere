@@ -87,19 +87,19 @@ function renderKpiCards(): string {
     {
       label: 'Published Companies',
       value: summary.totalCompanies,
-      icon: '▦',
+      icon: 'domain',
       type: 'total',
     },
     {
       label: 'Active Companies',
       value: summary.activeCompanies,
-      icon: '✓',
+      icon: 'check_circle',
       type: 'active',
     },
     {
       label: 'Available Slots',
       value: summary.availableSlots,
-      icon: '◫',
+      icon: 'event_seat',
       type: 'slots',
     },
   ];
@@ -113,7 +113,7 @@ function renderKpiCards(): string {
         <article class="company-kpi-card">
 
           <div
-            class="company-kpi-icon ${card.type}"
+            class="company-kpi-icon icon ${card.type}"
             aria-hidden="true"
           >
             ${card.icon}

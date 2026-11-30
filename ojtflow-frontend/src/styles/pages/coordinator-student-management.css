@@ -1463,3 +1463,34 @@
 .student-management-kpi-grid > * { min-width: 0; width: 100%; height: 100%; }
 @media (max-width: 900px) { .student-management-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .student-management-kpi-grid { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* Student records: academic program is plain data; status badges remain distinct. */
+.student-management-page .tag--program {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-label);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: normal;
+}
+.student-management-page .student-management-kpi-grid { gap: 16px; }
+.student-management-page .kpi-card {
+  min-height: 132px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-1);
+}
+.student-management-page .student-table th,
+.student-management-page .student-table td { text-align: center; vertical-align: middle; }
+.student-management-page .student-table .table-user { justify-content: center; margin-inline: auto; }
+@media (max-width: 700px) {
+  .student-management-page .student-management-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 440px) {
+  .student-management-page .student-management-kpi-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.student-management-page .student-table .tag--program { background: transparent; }

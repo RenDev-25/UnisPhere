@@ -432,3 +432,61 @@
         flex-wrap: nowrap;
     }
 }
+
+
+/* UniSphere table standard: centered headers, values, badges, and actions. */
+.data-table th,
+.data-table td,
+.applications-table th,
+.applications-table td,
+.company-table th,
+.company-table td,
+.eligibility-table th,
+.eligibility-table td,
+.student-table th,
+.student-table td,
+.deployment-table th,
+.deployment-table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.data-table th:last-child,
+.data-table td:last-child,
+.applications-table th:last-child,
+.applications-table td:last-child,
+.company-table th:last-child,
+.company-table td:last-child {
+    text-align: center;
+}
+
+.data-table .table-user,
+.company-table .table-user,
+.applications-table .table-user,
+.student-table .table-user {
+    justify-content: center;
+    margin-inline: auto;
+    text-align: left;
+}
+
+.data-table .table-actions,
+.company-table .table-actions,
+.applications-table .table-actions,
+.student-table .table-actions {
+    justify-content: center;
+}
+
+.table-scroll,
+.company-table-wrapper,
+.applications-table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 767px) {
+  .data-table th, .data-table td,
+  .applications-table th, .applications-table td,
+  .company-table th, .company-table td { text-align: center; }
+}

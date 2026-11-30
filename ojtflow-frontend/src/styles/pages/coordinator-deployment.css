@@ -540,3 +540,8 @@
     transition: none;
   }
 }
+
+
+.deployment-table th,
+.deployment-table td { text-align: center; vertical-align: middle; }
+.deployment-table__action { text-align: center !important; }

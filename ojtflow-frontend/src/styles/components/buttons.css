@@ -232,3 +232,14 @@
   outline-offset: 2px;
 }
 :where(button:not(:disabled), .btn:not(:disabled), .button:not(:disabled)) { cursor: pointer; }
+
+
+/* Compact action button for secondary dashboard actions. */
+.btn--compact {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 18px;
+}

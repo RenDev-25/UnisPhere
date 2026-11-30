@@ -93,7 +93,6 @@ async function render(): Promise<void> {
                   <th scope="col">Start Date</th>
                   <th scope="col">End Date</th>
                   <th scope="col">Required OJT Hours</th>
-                  <th scope="col">Accumulated Hours</th>
                   <th scope="col">Status</th>
                   <th scope="col" class="deployment-table__action">Action</th>
                 </tr>
@@ -108,7 +107,6 @@ async function render(): Promise<void> {
                     <td class="deployment-table__date">${escapeHtml(item.deploymentStartDate)}</td>
                     <td class="deployment-table__date">${escapeHtml(item.deploymentEndDate)}</td>
                     <td class="deployment-table__hours">500 HOURS</td>
-                    <td class="deployment-table__hours">${Number(item.accumulatedOjtHours || 0).toLocaleString()}</td>
                     <td class="deployment-table__status"><span class="deployment-status">${escapeHtml(item.status)}</span></td>
                     <td class="deployment-table__action">
                       <button class="btn btn--danger-soft btn--small" type="button" data-undeploy-student="${escapeHtml(item.id)}">Undeploy</button>
@@ -132,7 +130,6 @@ async function render(): Promise<void> {
                   <th scope="col">Start Date</th>
                   <th scope="col">End Date</th>
                   <th scope="col">Required Hours</th>
-                  <th scope="col">Accumulated Hours</th>
                   <th scope="col">Status</th>
                   <th scope="col">Undeployed At</th>
                   <th scope="col">Coordinator Remarks</th>
@@ -147,7 +144,6 @@ async function render(): Promise<void> {
                     <td class="deployment-table__date">${escapeHtml(item.deploymentStartDate)}</td>
                     <td class="deployment-table__date">${escapeHtml(item.deploymentEndDate)}</td>
                     <td class="deployment-table__hours">500 HOURS</td>
-                    <td class="deployment-table__hours">${Number(item.accumulatedOjtHours || 0).toLocaleString()}</td>
                     <td class="deployment-table__status"><span class="deployment-status">${escapeHtml(item.status)}</span></td>
                     <td>${escapeHtml(item.undeployedAt || '—')}</td>
                     <td class="deployment-table__remarks">${escapeHtml(item.undeploymentRemarks || '—')}</td>

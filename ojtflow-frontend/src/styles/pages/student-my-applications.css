@@ -632,3 +632,18 @@
   .application-modal { padding: 10px; }
 }
 
+
+
+.application-modal__icon.icon {
+  display: inline-grid;
+  place-items: center;
+  font-family: "Material Symbols Outlined";
+  font-size: 22px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  font-feature-settings: "liga";
+  -webkit-font-feature-settings: "liga";
+  white-space: nowrap;
+  overflow: hidden;
+}

@@ -47,10 +47,12 @@ async function render(): Promise<void> {
       ];
 
       kpis.innerHTML = metrics.map(metric => `
-        <article class="card sup-kpi">
-          <span class="sup-kpi__icon sup-kpi__icon--${metric.tone}">${dashboardIcons[metric.icon]}</span>
-          <span class="sup-kpi__label">${metric.label}</span>
-          <strong class="sup-kpi__value">${metric.value}</strong>
+        <article class="card sup-kpi sup-kpi--${metric.tone}">
+          <span class="sup-kpi__icon sup-kpi__icon--${metric.tone}" aria-hidden="true">${dashboardIcons[metric.icon]}</span>
+          <div class="sup-kpi__content">
+            <span class="sup-kpi__label">${metric.label}</span>
+            <strong class="sup-kpi__value">${metric.value}</strong>
+          </div>
         </article>
       `).join('');
     }

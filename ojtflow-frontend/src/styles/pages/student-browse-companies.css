@@ -865,3 +865,9 @@ dialog.company-modal[open] {
   .company-modal__section, .company-modal__resume { padding: 15px; }
   .company-modal__checklist { display: grid; }
 }
+
+
+.browse-companies-title-row {
+  align-items: center;
+  gap: 0;
+}

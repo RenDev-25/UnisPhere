@@ -270,3 +270,25 @@
     width: min(300px, calc(100vw - 24px));
   }
 }
+
+
+/* Consistent menu surface and interaction states across portal menus. */
+.dropdown-panel {
+  border-color: #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, .14);
+}
+.dropdown-notification {
+  transition: background-color .15s ease;
+}
+.dropdown-notification:hover {
+  background: #f8fafc;
+}
+.dropdown-notification--new:hover {
+  background: #fff4f5;
+}
+.dropdown-panel button:focus-visible,
+.dropdown-panel a:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: -2px;
+}

@@ -473,3 +473,44 @@
     .select { min-height: 44px; }
     .file-dropzone { padding: 18px 14px; }
 }
+
+
+/* Unified select presentation across all portals; native controls are retained
+   so existing filtering, keyboard selection, and form submission stay intact. */
+.select,
+select.select,
+select:not([multiple]):not([size]) {
+    min-height: 42px;
+    padding: 0 40px 0 13px;
+    border: 1px solid var(--color-input-border);
+    border-radius: 9px;
+    background-color: #fff;
+    color: var(--color-on-surface);
+    font: 500 13px/20px var(--font-family);
+    cursor: pointer;
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+select:not([multiple]):not([size]) {
+    appearance: auto;
+}
+
+.select:hover,
+select:not([multiple]):not([size]):hover {
+    border-color: #b8a0a5;
+}
+
+.select:focus-visible,
+select:not([multiple]):not([size]):focus-visible {
+    outline: none;
+    border-color: var(--color-brand);
+    box-shadow: var(--focus-ring);
+}
+
+.select option,
+select option {
+    padding: 9px 12px;
+    background: #fff;
+    color: var(--color-on-surface);
+    font: 400 13px/1.5 var(--font-family);
+}
