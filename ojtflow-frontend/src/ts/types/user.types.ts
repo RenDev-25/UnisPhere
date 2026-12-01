@@ -1,5 +1,4 @@
-
- // src/ts/types/user.types.ts
+﻿// src/ts/types/user.types.ts
 
 export type Portal = 'student' | 'coordinator' | 'supervisor';
 
@@ -19,6 +18,7 @@ export interface User {
 export interface Session {
   user: User;
   rememberMe: boolean;
+  accessToken?: string;
 }
 
 // TEMP MOCK — Student login branding
