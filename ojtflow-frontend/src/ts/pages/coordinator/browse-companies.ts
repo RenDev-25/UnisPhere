@@ -6,6 +6,7 @@
    ========================================================= */
 
 import { initAppShell } from '../../core/app-shell';
+import { renderKpiCard } from '../../components/kpi-card';
 import { getCoordinatorPublishedCompanies } from '../../services/company.service';
 import { getCoordinatorApplicationCountsByCompany } from '../../services/application.service';
 
@@ -83,54 +84,33 @@ function renderPageHeading(): string {
 function renderKpiCards(): string {
   const summary = data.summary;
 
-  const cards = [
-    {
-      label: 'Published Companies',
-      value: summary.totalCompanies,
-      icon: 'domain',
-      type: 'total',
-    },
-    {
-      label: 'Active Companies',
-      value: summary.activeCompanies,
-      icon: 'check_circle',
-      type: 'active',
-    },
-    {
-      label: 'Available Slots',
-      value: summary.availableSlots,
-      icon: 'event_seat',
-      type: 'slots',
-    },
-  ];
-
   return `
     <section
       class="company-kpi-grid"
       aria-label="Company statistics"
     >
-      ${cards.map((card) => `
-        <article class="company-kpi-card">
 
-          <div
-            class="company-kpi-icon icon ${card.type}"
-            aria-hidden="true"
-          >
-            ${card.icon}
-          </div>
+      ${renderKpiCard({
+        label: 'Published Companies',
+        value: summary.totalCompanies,
+        iconName: 'domain',
+        accent: 'red',
+      })}
 
-          <div class="company-kpi-information">
-            <span class="company-kpi-label">
-              ${card.label}
-            </span>
+      ${renderKpiCard({
+        label: 'Active Companies',
+        value: summary.activeCompanies,
+        iconName: 'check_circle',
+        accent: 'green',
+      })}
 
-            <strong class="company-kpi-value">
-              ${card.value}
-            </strong>
-          </div>
+      ${renderKpiCard({
+        label: 'Available Slots',
+        value: summary.availableSlots,
+        iconName: 'event_seat',
+        accent: 'navy',
+      })}
 
-        </article>
-      `).join('')}
     </section>
   `;
 }
