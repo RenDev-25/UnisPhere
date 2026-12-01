@@ -10,14 +10,14 @@
 
 ## Environment configuration
 
-Development mock mode:
+Development mock mode (default; no `.env` setting is required):
 
 ```env
 VITE_USE_MOCKS=true
 VITE_API_BASE_URL=http://localhost:3000/api
 ```
 
-Backend mode (only after the backend is available):
+Backend mode (only after the backend is available; explicitly opt out of mock mode):
 
 ```env
 VITE_USE_MOCKS=false

@@ -1,3 +1,4 @@
+import { initializeMockCompanies } from '../../services/company.service';
 
 // src/ts/pages/auth/student-login.ts
 
@@ -18,8 +19,12 @@ import {
 } from '../../mocks/user.mock';
 
 import { qs } from '../../utils/dom';
-import { login } from '../../services/auth.service';
+import { initializeMockAccounts, login } from '../../services/auth.service';
 import { isEmail } from '../../utils/validators';
+
+// Seed demo credentials immediately when the login page loads.
+void initializeMockAccounts().catch((error) => console.error('Unable to initialize OJTFlow demo accounts:', error));
+void initializeMockCompanies().catch((error) => console.error('Unable to initialize OJTFlow demo companies:', error));
 
 // ==========================================
 // RENDER STUDENT LOGIN BRANDING

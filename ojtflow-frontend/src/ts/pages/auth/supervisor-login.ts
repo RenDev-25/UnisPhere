@@ -1,4 +1,8 @@
-import { login } from '../../services/auth.service';
+import { initializeMockCompanies } from '../../services/company.service';
+import { initializeMockAccounts, login } from '../../services/auth.service';
+
+void initializeMockAccounts().catch((error) => console.error('Unable to initialize OJTFlow demo accounts:', error));
+void initializeMockCompanies().catch((error) => console.error('Unable to initialize OJTFlow demo companies:', error));
 
 const form = document.querySelector<HTMLFormElement>('#sup-login-form');
 const message = document.querySelector<HTMLElement>('#sup-auth-message');

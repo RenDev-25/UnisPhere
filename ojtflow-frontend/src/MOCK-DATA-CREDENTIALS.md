@@ -1,6 +1,6 @@
 # OJTFlow Mock Accounts and Published Companies
 
-This source package seeds fictional demonstration accounts automatically when a user logs in with the Student, Supervisor, or Coordinator portal while mock mode is enabled.
+This source package defaults to local mock mode and seeds fictional demonstration accounts as soon as the Student or Supervisor login page opens. Login also waits for account initialization before checking credentials.
 
 ## Student accounts
 
@@ -30,6 +30,12 @@ This source package seeds fictional demonstration accounts automatically when a 
 - These records are fictional and intended only for local demonstration/testing.
 - Seeded passwords are shared demo passwords, not suitable for production.
 - Student and supervisor passwords are stored using the application's existing PBKDF2-SHA-256 password hashing flow.
-- Seed logic adds only missing demo accounts and does not overwrite existing registered accounts.
+- Seed logic repairs/recreates the built-in demo accounts with the published demo credentials on each app initialization, while preserving unrelated registered accounts.
 - Company profiles are inserted into the existing IndexedDB company store, are already marked as published and active, and are linked to their respective supervisor IDs.
-- The app continues to use its existing local browser storage. Clearing site data will remove the locally stored records; the seed data will be recreated on the next login/page data load.
+- Student and supervisor accounts persist in localStorage; published companies persist in IndexedDB. If site data is cleared, the records are recreated when the login page is opened.
+
+## Running the updated source
+
+- Replace the existing project `src` folder with this updated `src` folder.
+- Restart the Vite development server, then open the Student or Supervisor login page.
+- Mock mode is enabled by default. Set `VITE_USE_MOCKS=false` only after a working backend has been connected.
