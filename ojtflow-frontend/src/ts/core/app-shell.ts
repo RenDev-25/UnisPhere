@@ -4,7 +4,6 @@
 import type { Portal } from '../types/user.types';
 
 import { requirePortal } from './route-guard';
-import { clearRetiredOperationalData } from './data-reset';
 
 import { renderSidebar } from '../components/sidebar';
 import { renderTopbar } from '../components/topbar';
@@ -59,10 +58,6 @@ async function initializeAssistant(
 // ==========================================
 
 export function initAppShell(): void {
-
-  // Remove the retired demo dataset once while preserving all account records.
-  // Run before portal services load so every role sees the same clean state.
-  clearRetiredOperationalData();
 
   // Get and validate the current portal.
   const portalValue = document.body.dataset.portal;

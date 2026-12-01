@@ -14,11 +14,8 @@ import type { CompanyRecord } from '../types/company.types';
 import type { CompanyDetailsRecord } from '../mocks/company.mock';
 
 const DB_NAME = 'ojtflow-local';
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 const STORE_NAME = 'companies';
-// IDs reserved by the removed starter dataset in earlier mock versions.
-// Ignore these stale sample records without deleting any browser data.
-const LEGACY_SAMPLE_IDS = new Set(['company-001', 'company-002', 'company-003', 'company-004', 'company-005']);
 
 export interface NewCompanyInput {
   name: string; address: string; municipality: string; province: string;
@@ -50,9 +47,10 @@ function openDatabase(): Promise<IDBDatabase> {
         store = request.transaction!.objectStore(STORE_NAME);
       }
 
-      // Version 3 intentionally starts the company directory empty. This is
-      // a one-time IndexedDB migration; later company profiles are retained.
-      if (event.oldVersion < 3) store.clear();
+      // Version 4 removes all pre-existing/demo company records for every
+      // installation upgrading from v3. This runs only during the upgrade
+      // transaction; records created after migration persist normally.
+      if (event.oldVersion < 4) store.clear();
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error ?? new Error('Unable to open company storage.'));
@@ -69,9 +67,6 @@ async function readStoredCompanies(): Promise<StoredCompany[]> {
       let records: StoredCompany[] = [];
       request.onsuccess = () => {
         records = (request.result ?? []) as StoredCompany[];
-        // Permanently clear only IDs belonging to the retired starter-company dataset.
-        for (const company of records) if (LEGACY_SAMPLE_IDS.has(company.id)) store.delete(company.id);
-        records = records.filter(company => !LEGACY_SAMPLE_IDS.has(company.id));
       };
       request.onerror = () => reject(request.error ?? new Error('Unable to read companies.'));
       tx.oncomplete = () => resolve(records);

@@ -203,9 +203,24 @@ const chartSegments: DonutChartItem[] = [
 ].filter((segment) => segment.value > 0);
 if (chartCanvas) {
   applicationStatusChart?.destroy();
-  applicationStatusChart = createDonutChart(chartCanvas, chartSegments.length
-    ? chartSegments
-    : [{ label: 'No applications', value: 1, color: '#e2e8f0' }]);
+  applicationStatusChart = null;
+  const chartContainer = chartCanvas.parentElement;
+  const centerLabel = chartContainer?.querySelector<HTMLElement>('.dashboard-donut__center');
+  chartContainer?.querySelector('[data-student-chart-empty]')?.remove();
+
+  if (chartSegments.length) {
+    chartCanvas.hidden = false;
+    if (centerLabel) centerLabel.hidden = false;
+    applicationStatusChart = createDonutChart(chartCanvas, chartSegments);
+  } else {
+    chartCanvas.hidden = true;
+    if (centerLabel) centerLabel.hidden = true;
+    const empty = document.createElement('p');
+    empty.dataset.studentChartEmpty = 'true';
+    empty.className = 'student-dashboard-chart-empty';
+    empty.textContent = 'No application records available yet. Your chart will appear here once you submit an application.';
+    chartContainer?.append(empty);
+  }
 }
 
 qs('#application-legend').innerHTML = applicationLegend

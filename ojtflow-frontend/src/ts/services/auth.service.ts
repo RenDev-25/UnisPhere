@@ -2,7 +2,6 @@
 // src/ts/services/auth.service.ts
 
 import { ENV } from '../core/env';
-
 import { mockCoordinator } from '../mocks/user.mock';
 
 import type {
@@ -16,6 +15,10 @@ import {
   setSession,
   clearSession,
 } from '../core/session';
+
+// Visiting an authentication/registration page starts a clean account-switch
+// flow. This removes only the previous session, never registered accounts.
+clearSession();
 
 // =====================================================
 // DEFAULT AND ONLY COORDINATOR CREDENTIALS
@@ -147,11 +150,11 @@ export async function registerStudent(
   const email = normalizeEmail(input.email);
   const password = input.password;
   const studentNumber = input.studentNumber.trim();
-  const program = input.program.trim();
-  const allowedPrograms = [
+  const program = typeof input.program === 'string' ? input.program.trim() : '';
+  const allowedPrograms = new Set([
     'BS Information Technology',
     'BS Computer Science',
-  ];
+  ]);
 
   if (!name || !email || !password || !studentNumber || !program) {
     throw new Error(
@@ -163,7 +166,7 @@ export async function registerStudent(
     throw new Error('Please enter a valid email address.');
   }
 
-  if (!allowedPrograms.includes(program)) {
+  if (!allowedPrograms.has(program)) {
     throw new Error(
       'Only BS Information Technology and BS Computer Science are allowed.',
     );

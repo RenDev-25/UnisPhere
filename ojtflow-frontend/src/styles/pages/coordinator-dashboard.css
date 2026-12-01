@@ -259,7 +259,9 @@
 .dashboard-donut {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: 20px;
+  width: 100%;
   min-width: 0;
 }
 
@@ -271,16 +273,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   min-width: 0;
+  min-height: 220px;
+  flex: 0 0 auto;
   max-width: 100%;
 }
 
 .dashboard-donut__canvas {
   position: relative;
-  width: 100%;
+  flex: 0 1 245px;
+  width: min(100%, 245px);
   max-width: 245px;
   height: 220px;
   min-width: 0;
+  box-sizing: border-box;
 }
 
 .dashboard-donut__canvas canvas {
@@ -475,13 +482,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  min-width: 0;
   min-height: 190px;
   margin: 0;
   padding: 18px;
+  box-sizing: border-box;
   color: var(--text-secondary, #667085);
   font-size: 13px;
   line-height: 1.55;
   text-align: center;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.coordinator-dashboard__analytics .dashboard-donut__canvas > .chart-empty-state {
+  min-height: 220px;
+}
+
+.coordinator-dashboard__analytics .dashboard-bar-chart > .chart-empty-state {
+  min-height: 265px;
 }
 
 .coordinator-dashboard__analytics canvas[hidden] {

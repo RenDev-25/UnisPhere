@@ -1,6 +1,15 @@
 
 // src/ts/pages/auth/student-login.ts
 
+
+// Do not repopulate credentials from application state when this page opens.
+const loginPageForm = document.querySelector<HTMLFormElement>('#login-form');
+const loginPageEmail = document.querySelector<HTMLInputElement>('[data-js-email-input]');
+const loginPagePassword = document.querySelector<HTMLInputElement>('[data-js-password-input]');
+loginPageForm?.setAttribute('autocomplete', 'off');
+if (loginPageEmail) { loginPageEmail.value = ''; loginPageEmail.setAttribute('autocomplete', 'off'); }
+if (loginPagePassword) { loginPagePassword.value = ''; loginPagePassword.setAttribute('autocomplete', 'new-password'); }
+
 import {
   mockStudentLoginBrand,
   mockRoleToggle,

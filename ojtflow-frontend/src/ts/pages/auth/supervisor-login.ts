@@ -7,12 +7,12 @@ const togglePassword = document.querySelector<HTMLButtonElement>('[data-js-toggl
 const rememberInput = form?.querySelector<HTMLInputElement>('input[name="remember"]');
 const emailInput = form?.querySelector<HTMLInputElement>('input[name="email"]');
 
-// Reduce browser-suggested previous accounts and stale autofill.
+// Clear application values on entry and request that browsers do not autofill.
 form?.setAttribute('autocomplete', 'off');
-emailInput?.setAttribute('autocomplete', 'off');
+if (emailInput) { emailInput.value = ''; emailInput.setAttribute('autocomplete', 'off'); }
 emailInput?.setAttribute('autocapitalize', 'none');
 emailInput?.setAttribute('spellcheck', 'false');
-passwordInput?.setAttribute('autocomplete', 'off');
+if (passwordInput) { passwordInput.value = ''; passwordInput.setAttribute('autocomplete', 'new-password'); }
 
 togglePassword?.addEventListener('click', () => {
   if (!passwordInput) return;

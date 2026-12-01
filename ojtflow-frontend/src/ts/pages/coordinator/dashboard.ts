@@ -56,7 +56,10 @@ function drawDonut(
   const total = segments.reduce((sum, segment) => sum + segment.value, 0);
   center.innerHTML = `<strong>${total}</strong><span>${centerLabel}</span>`;
   if (total <= 0 || segments.length === 0) {
-    legend.innerHTML = `<li class="legend__empty">${emptyMessage}</li>`;
+    // Keep the empty message inside the chart's fixed visual area. Rendering
+    // the same message as a legend item made the grid shrink to min-content
+    // width and caused narrow, vertically wrapped text on empty dashboards.
+    legend.innerHTML = '';
     setEmptyState(canvas, emptyMessage);
     return null;
   }
@@ -133,3 +136,4 @@ window.addEventListener('focus', () => void refreshDashboard());
 window.addEventListener('storage', event => {
   if (['ojtflow_student_accounts', 'ojtflow_applications', 'ojtflow_student_requirements', 'ojtflow_requirements_updated', 'ojtflow_student_eligibility', 'ojtflow_deployments', 'ojtflow_company_records', 'ojtflow_company_records_updated'].includes(event.key || '')) void refreshDashboard();
 });
+  

@@ -525,3 +525,21 @@
     padding-inline: 14px;
     font-size: 12px;
 }
+
+/* Empty analytics state keeps the original chart footprint when no applications exist. */
+.student-dashboard-chart-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 250px;
+  margin: auto;
+  padding: 24px;
+  color: var(--color-text-muted);
+  font: 400 13px/1.6 var(--font-family);
+  text-align: center;
+}
+.dashboard-chart-placeholder {
+  position: relative;
+}
